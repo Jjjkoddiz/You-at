@@ -1,13 +1,13 @@
-<header class="growy-header">
+<header class="youat-header">
 
   <%= link_to admin_home_index_path,
-      class: "growy-logo growy-logo-header" do %>
+      class: "youat-logo youat-logo-header" do %>
 
-    <%= image_tag "home/growy-logo-header.webp", alt: "GROWY" %>
+    <%= image_tag "home/youat-logo-header.webp", alt: "YOU AT" %>
 
   <% end %>
 
-  <nav class="growy-nav" aria-label="Навигация администратора">
+  <nav class="youat-nav" aria-label="Навигация администратора">
 
     <%= link_to "О нас", about_path,
         class: ("is-active" if current_page?(about_path)) %>

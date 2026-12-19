@@ -4,7 +4,7 @@ require "rails/all"
 
 Bundler.require(*Rails.groups)
 
-module Growy
+module YouAt
   class Application < Rails::Application
     config.load_defaults 8.1
 

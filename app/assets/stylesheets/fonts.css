@@ -1,15 +1,15 @@
 @font-face {
-  font-family: "DAMN";
-  src: url("damn-regular.woff2") format("woff2");
-  font-weight: 400;
+  font-family: "Druk Wide Cyr";
+  src: url("druk-wide-cyr-bold.woff2") format("woff2");
+  font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
   font-family: "Inter";
-  src: url("inter-medium.woff2") format("woff2");
-  font-weight: 500;
+  src: url("inter-semibold.woff2") format("woff2");
+  font-weight: 600;
   font-style: normal;
   font-display: swap;
 }

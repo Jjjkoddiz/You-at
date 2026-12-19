@@ -1,7 +1,7 @@
 (() => {
   const initialized = new WeakSet();
   const KEYS = ["design", "skills", "format", "city", "company", "salary"];
-  const SEARCH_STORAGE_KEY = "growy.internships.savedSearch.v1";
+  const SEARCH_STORAGE_KEY = "YOU AT.internships.savedSearch.v1";
 
   const normalize = (s) =>
     String(s || "")

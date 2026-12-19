@@ -1,19 +1,19 @@
-<main class="growy-login-page">
+<main class="youat-login-page">
 
-  <section class="growy-login-card">
+  <section class="youat-login-card">
 
-    <h1 class="growy-login-title">
-      Войти в GROWY
+    <h1 class="youat-login-title">
+      Войти в YOU AT
     </h1>
 
     <%= form_for(resource,
         as: resource_name,
         url: session_path(resource_name),
-        html: { class: "growy-login-form" }) do |f| %>
+        html: { class: "youat-login-form" }) do |f| %>
 
       <!-- EMAIL -->
 
-      <div class="growy-login-field">
+      <div class="youat-login-field">
 
         <%= f.label :email, "Почта" %>
 
@@ -28,7 +28,7 @@
 
       <!-- ПАРОЛЬ -->
 
-      <div class="growy-login-field">
+      <div class="youat-login-field">
 
         <%= f.label :password, "Пароль" %>
 
@@ -44,7 +44,7 @@
 
       <% if devise_mapping.rememberable? %>
 
-        <label class="growy-login-remember">
+        <label class="youat-login-remember">
 
           <%= f.check_box :remember_me %>
 
@@ -58,7 +58,7 @@
       <!-- КНОПКА ВХОДА -->
 
       <%= f.submit "Войти",
-          class: "growy-login-submit" %>
+          class: "youat-login-submit" %>
 
     <% end %>
 
@@ -69,7 +69,7 @@
 
       <%= link_to "Забыли пароль?",
           new_password_path(resource_name),
-          class: "growy-login-forgot" %>
+          class: "youat-login-forgot" %>
 
     <% end %>
 

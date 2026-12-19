@@ -296,17 +296,17 @@
 
 
 <main
-  class="growy-detail"
+  class="youat-detail"
   data-controller="internship-detail"
   data-internship-detail-company-value="<%= is_yandex ? 'yandex' : 'avito' %>"
 >
 
   <!-- ВЕРХНЯЯ ЧАСТЬ -->
 
-  <div class="growy-detail-top">
+  <div class="youat-detail-top">
 
     <%= link_to internships_path,
-        class: "growy-detail-back",
+        class: "youat-detail-back",
         aria: { label: "Вернуться к стажировкам" } do %>
 
       <svg viewBox="0 0 24 24" width="24" height="24"
@@ -319,11 +319,11 @@
     <% end %>
 
 
-    <div class="growy-detail-body">
+    <div class="youat-detail-body">
 
       <!-- ЗАГОЛОВОК -->
 
-      <div class="growy-detail-heading">
+      <div class="youat-detail-heading">
 
         <h1><%= @internship.title %></h1>
 
@@ -335,11 +335,11 @@
 
             <%= form_with url: favorite_path(favorite),
                 method: :delete,
-                class: "growy-detail-heart-form" do %>
+                class: "youat-detail-heart-form" do %>
 
               <button
                 type="submit"
-                class="growy-detail-heart is-saved"
+                class="youat-detail-heart is-saved"
                 aria-label="Убрать из избранного"
                 aria-pressed="true"
               >
@@ -356,13 +356,13 @@
 
             <%= form_with url: favorites_path,
                 method: :post,
-                class: "growy-detail-heart-form" do %>
+                class: "youat-detail-heart-form" do %>
 
               <%= hidden_field_tag :internship_id, @internship.id %>
 
               <button
                 type="submit"
-                class="growy-detail-heart"
+                class="youat-detail-heart"
                 aria-label="Добавить в избранное"
                 aria-pressed="false"
               >
@@ -380,7 +380,7 @@
         <% else %>
 
           <%= link_to new_user_session_path,
-              class: "growy-detail-heart",
+              class: "youat-detail-heart",
               aria: { label: "Войти, чтобы добавить в избранное" } do %>
 
             <svg viewBox="0 0 24 24" width="24" height="24"
@@ -398,7 +398,7 @@
 
       <!-- ИНФОРМАЦИЯ О ВАКАНСИИ -->
 
-      <p class="growy-detail-meta">
+      <p class="youat-detail-meta">
         <%= [
           @internship.location,
           ("Продуктовый дизайн" if has_insights),
@@ -409,13 +409,13 @@
 
       <!-- КНОПКИ -->
 
-      <div class="growy-detail-actions">
+      <div class="youat-detail-actions">
 
         <% if @internship.source_url.present? %>
 
           <%= link_to "Откликнуться",
               @internship.source_url,
-              class: "growy-detail-btn growy-detail-btn--dark",
+              class: "youat-detail-btn youat-detail-btn--dark",
               target: "_blank",
               rel: "noopener noreferrer" %>
 
@@ -423,9 +423,9 @@
 
         <% if has_insights %>
 
-          <%= link_to "Получить инсайт от GROWY",
-              "#growy-insights",
-              class: "growy-detail-btn growy-detail-btn--lime" %>
+          <%= link_to "Получить инсайт от YOU AT",
+              "#youat-insights",
+              class: "youat-detail-btn youat-detail-btn--lime" %>
 
         <% end %>
 
@@ -434,7 +434,7 @@
 
       <!-- ОПИСАНИЕ -->
 
-      <p class="growy-detail-lead">
+      <p class="youat-detail-lead">
         <%= intro %>
       </p>
 
@@ -443,20 +443,20 @@
 
       <% if company_sections.any? %>
 
-        <div class="growy-detail-accordions"
+        <div class="youat-detail-accordions"
              aria-label="Информация о стажировке">
 
           <% company_sections.each do |section| %>
 
-            <details class="growy-detail-accordion">
+            <details class="youat-detail-accordion">
 
               <summary>
                 <%= section[:title] %>
-                <span class="growy-detail-chevron"
+                <span class="youat-detail-chevron"
                       aria-hidden="true"></span>
               </summary>
 
-              <div class="growy-detail-accordion-content">
+              <div class="youat-detail-accordion-content">
                 <ul>
                   <% section[:items].each do |item| %>
                     <li><%= item %></li>
@@ -476,29 +476,29 @@
   </div>
 
 
-  <!-- ИНСАЙТЫ GROWY -->
+  <!-- ИНСАЙТЫ YOU AT -->
 
   <% if has_insights %>
 
     <section
-      class="growy-detail-insights"
-      id="growy-insights"
-      aria-labelledby="growy-insights-title"
+      class="youat-detail-insights"
+      id="youat-insights"
+      aria-labelledby="youat-insights-title"
     >
 
-      <div class="growy-detail-insights-inner">
+      <div class="youat-detail-insights-inner">
 
         <h2
-          class="growy-detail-insights-title"
-          id="growy-insights-title"
+          class="youat-detail-insights-title"
+          id="youat-insights-title"
         >
-          Инсайты от Growy
+          Инсайты от YOU AT
         </h2>
 
 
         <!-- ПЕРЕКЛЮЧЕНИЕ ВКЛАДОК -->
 
-        <div class="growy-detail-tabs"
+        <div class="youat-detail-tabs"
              role="tablist"
              aria-label="Разделы инсайтов">
 
@@ -510,14 +510,14 @@
           ].each_with_index do |(key, label), index| %>
 
             <button
-              id="growy-tab-<%= key %>"
+              id="youat-tab-<%= key %>"
               type="button"
               role="tab"
-              class="growy-detail-tab <%= 'is-active' if index.zero? %>"
+              class="youat-detail-tab <%= 'is-active' if index.zero? %>"
               data-internship-detail-target="tab"
               data-tab="<%= key %>"
               data-action="click->internship-detail#selectTab keydown->internship-detail#tabKeydown"
-              aria-controls="growy-panel-<%= key %>"
+              aria-controls="youat-panel-<%= key %>"
               aria-selected="<%= index.zero? %>"
               tabindex="<%= index.zero? ? 0 : -1 %>"
             >
@@ -532,42 +532,42 @@
         <!-- 01. ЭТАПЫ ОТБОРА -->
 
         <div
-          id="growy-panel-stages"
-          class="growy-detail-panel"
+          id="youat-panel-stages"
+          class="youat-detail-panel"
           data-internship-detail-target="panel"
           data-panel="stages"
           role="tabpanel"
-          aria-labelledby="growy-tab-stages"
+          aria-labelledby="youat-tab-stages"
         >
 
-          <div class="growy-detail-stage-track">
+          <div class="youat-detail-stage-track">
 
             <% stages.each do |stage| %>
 
               <button
                 type="button"
-                class="growy-detail-stage"
+                class="youat-detail-stage"
                 data-action="click->internship-detail#flipStage"
                 aria-label="Подробнее об этапе <%= stage[:title] %>"
                 aria-pressed="false"
               >
 
-                <span class="growy-detail-stage-inner">
+                <span class="youat-detail-stage-inner">
 
                   <!-- ЛИЦЕВАЯ СТОРОНА -->
 
-                  <span class="growy-detail-stage-front">
+                  <span class="youat-detail-stage-front">
 
-                    <span class="growy-detail-stage-toggle"
+                    <span class="youat-detail-stage-toggle"
                           aria-hidden="true"></span>
 
-                    <span class="growy-detail-stage-art">
+                    <span class="youat-detail-stage-art">
                       <%= image_tag stage[:image],
                           alt: "",
                           loading: "lazy" %>
                     </span>
 
-                    <span class="growy-detail-stage-name">
+                    <span class="youat-detail-stage-name">
                       <%= stage[:title] %>
                     </span>
 
@@ -576,18 +576,18 @@
 
                   <!-- ОБРАТНАЯ СТОРОНА -->
 
-                  <span class="growy-detail-stage-back">
+                  <span class="youat-detail-stage-back">
 
-                    <span class="growy-detail-stage-toggle"
+                    <span class="youat-detail-stage-toggle"
                           aria-hidden="true"></span>
 
-                    <span class="growy-detail-stage-back-copy">
+                    <span class="youat-detail-stage-back-copy">
 
-                      <span class="growy-detail-stage-back-title">
+                      <span class="youat-detail-stage-back-title">
                         <%= stage[:heading] %>
                       </span>
 
-                      <span class="growy-detail-stage-back-text">
+                      <span class="youat-detail-stage-back-text">
                         <%= stage[:description] %>
                       </span>
 
@@ -608,22 +608,22 @@
         <!-- 02. ЧТО ПРОВЕРЯЮТ -->
 
         <div
-          id="growy-panel-qualities"
-          class="growy-detail-panel"
+          id="youat-panel-qualities"
+          class="youat-detail-panel"
           data-internship-detail-target="panel"
           data-panel="qualities"
           role="tabpanel"
-          aria-labelledby="growy-tab-qualities"
+          aria-labelledby="youat-tab-qualities"
           hidden
         >
 
-          <div class="growy-detail-qualities">
+          <div class="youat-detail-qualities">
 
             <% qualities.each do |quality| %>
 
-              <div class="growy-detail-quality">
+              <div class="youat-detail-quality">
 
-                <div class="growy-detail-quality-art">
+                <div class="youat-detail-quality-art">
                   <%= image_tag quality[:image],
                       alt: "",
                       loading: "lazy" %>
@@ -643,16 +643,16 @@
         <!-- 03. ВОПРОСЫ НА ИНТЕРВЬЮ -->
 
         <div
-          id="growy-panel-questions"
-          class="growy-detail-panel"
+          id="youat-panel-questions"
+          class="youat-detail-panel"
           data-internship-detail-target="panel"
           data-panel="questions"
           role="tabpanel"
-          aria-labelledby="growy-tab-questions"
+          aria-labelledby="youat-tab-questions"
           hidden
         >
 
-          <div class="growy-detail-section-intro">
+          <div class="youat-detail-section-intro">
 
             <h3>
               Вопросы, к которым стоит подготовиться
@@ -668,12 +668,12 @@
           </div>
 
 
-          <div class="growy-detail-quiz-layout">
+          <div class="youat-detail-quiz-layout">
 
             <!-- СПИСОК ТЕМ -->
 
             <div
-              class="growy-detail-topics"
+              class="youat-detail-topics"
               data-internship-detail-target="topics"
               role="group"
               aria-label="Темы вопросов"
@@ -682,12 +682,12 @@
 
             <!-- КАРТОЧКА ВОПРОСА -->
 
-            <div class="growy-detail-quiz-right">
+            <div class="youat-detail-quiz-right">
 
-              <div class="growy-detail-quiz-controls">
+              <div class="youat-detail-quiz-controls">
 
                 <button
-                  class="growy-detail-quiz-arrow"
+                  class="youat-detail-quiz-arrow"
                   type="button"
                   data-action="click->internship-detail#previousQuestion"
                   aria-label="Предыдущий вопрос"
@@ -700,11 +700,11 @@
                 </button>
 
 
-                <div class="growy-detail-quiz-stack">
+                <div class="youat-detail-quiz-stack">
 
                   <button
                     type="button"
-                    class="growy-detail-question-card"
+                    class="youat-detail-question-card"
                     data-internship-detail-target="questionCard"
                     data-action="click->internship-detail#flipQuestion"
                     aria-label="Перевернуть карточку вопроса"
@@ -713,24 +713,24 @@
 
                     <!-- ЛИЦЕВАЯ СТОРОНА -->
 
-                    <span class="growy-detail-question-face growy-detail-question-front">
+                    <span class="youat-detail-question-face youat-detail-question-front">
 
                       <span
-                        class="growy-detail-question-category"
+                        class="youat-detail-question-category"
                         data-internship-detail-target="questionCategory"
                       ></span>
 
                       <span
-                        class="growy-detail-question-main"
+                        class="youat-detail-question-main"
                         data-internship-detail-target="questionTitle"
                       ></span>
 
-                      <span class="growy-detail-question-hint">
+                      <span class="youat-detail-question-hint">
                         Нажми, чтобы увидеть разбор
                       </span>
 
                       <span
-                        class="growy-detail-question-position"
+                        class="youat-detail-question-position"
                         data-internship-detail-target="questionPosition"
                       ></span>
 
@@ -740,16 +740,16 @@
                     <!-- ОБРАТНАЯ СТОРОНА -->
 
                     <span
-                      class="growy-detail-question-face growy-detail-question-back"
+                      class="youat-detail-question-face youat-detail-question-back"
                       aria-hidden="true"
                     >
 
                       <span
-                        class="growy-detail-question-category"
+                        class="youat-detail-question-category"
                         data-internship-detail-target="questionBackCategory"
                       ></span>
 
-                      <span class="growy-detail-question-back-copy">
+                      <span class="youat-detail-question-back-copy">
 
                         <strong
                           data-internship-detail-target="questionCriteriaLabel"
@@ -768,7 +768,7 @@
                       </span>
 
                       <span
-                        class="growy-detail-question-position"
+                        class="youat-detail-question-position"
                         data-internship-detail-target="questionBackPosition"
                       ></span>
 
@@ -780,7 +780,7 @@
 
 
                 <button
-                  class="growy-detail-quiz-arrow"
+                  class="youat-detail-quiz-arrow"
                   type="button"
                   data-action="click->internship-detail#nextQuestion"
                   aria-label="Следующий вопрос"
@@ -798,7 +798,7 @@
               <!-- ПАГИНАЦИЯ -->
 
               <div
-                class="growy-detail-quiz-dots"
+                class="youat-detail-quiz-dots"
                 data-internship-detail-target="dots"
                 aria-label="Номер вопроса"
               ></div>
@@ -813,16 +813,16 @@
         <!-- 04. ОПЫТ КАНДИДАТОВ -->
 
         <div
-          id="growy-panel-experience"
-          class="growy-detail-panel"
+          id="youat-panel-experience"
+          class="youat-detail-panel"
           data-internship-detail-target="panel"
           data-panel="experience"
           role="tabpanel"
-          aria-labelledby="growy-tab-experience"
+          aria-labelledby="youat-tab-experience"
           hidden
         >
 
-          <div class="growy-detail-section-intro">
+          <div class="youat-detail-section-intro">
 
             <h3>
               Задали вопросы <%= candidate_name %>
@@ -835,20 +835,20 @@
           </div>
 
 
-          <div class="growy-detail-experience-accordions">
+          <div class="youat-detail-experience-accordions">
 
             <% candidate_answers.each do |question, answer| %>
 
-              <details class="growy-detail-accordion growy-detail-accordion--experience">
+              <details class="youat-detail-accordion youat-detail-accordion--experience">
 
                 <summary>
                   <%= question %>
 
-                  <span class="growy-detail-chevron"
+                  <span class="youat-detail-chevron"
                         aria-hidden="true"></span>
                 </summary>
 
-                <div class="growy-detail-accordion-content">
+                <div class="youat-detail-accordion-content">
                   <p><%= answer %></p>
                 </div>
 

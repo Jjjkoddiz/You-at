@@ -1,11 +1,11 @@
-<%= form_with(model: invite, class: "growy-invite-form") do |form| %>
+<%= form_with(model: invite, class: "youat-invite-form") do |form| %>
 
   <%= form.email_field :email,
       placeholder: "Почта друга",
       required: true,
-      class: "growy-invite-input" %>
+      class: "youat-invite-input" %>
 
   <%= form.submit "Пригласить",
-      class: "growy-invite-submit" %>
+      class: "youat-invite-submit" %>
 
 <% end %>

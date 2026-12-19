@@ -1,11 +1,11 @@
 <%= form_with(model: profile,
     url: profile_path,
     method: :put,
-    class: "growy-login-form") do |form| %>
+    class: "youat-login-form") do |form| %>
 
   <% if profile.errors.any? || @user.errors.any? %>
 
-    <div class="growy-profile-edit-errors">
+    <div class="youat-profile-edit-errors">
 
       <ul>
         <% (profile.errors.full_messages + @user.errors.full_messages).each do |message| %>
@@ -20,7 +20,7 @@
 
   <!-- ИМЯ -->
 
-  <div class="growy-login-field">
+  <div class="youat-login-field">
 
     <%= form.label :username, "Имя" %>
 
@@ -35,7 +35,7 @@
 
     <!-- ТЕЛЕФОН -->
 
-    <div class="growy-login-field">
+    <div class="youat-login-field">
 
       <%= user_form.label :phone, "Телефон для связи" %>
 
@@ -48,7 +48,7 @@
 
     <!-- ПОЧТА -->
 
-    <div class="growy-login-field">
+    <div class="youat-login-field">
 
       <%= user_form.label :email, "Почта для связи" %>
 
@@ -64,7 +64,7 @@
 
   <!-- ПОДТВЕРЖДЕНИЕ ПАРОЛЯ -->
 
-  <div class="growy-login-field growy-profile-password-field">
+  <div class="youat-login-field youat-profile-password-field">
 
     <%= label_tag :current_password, "Текущий пароль" %>
 
@@ -72,7 +72,7 @@
         autocomplete: "current-password",
         placeholder: "Введите пароль" %>
 
-    <p class="growy-profile-edit-hint">
+    <p class="youat-profile-edit-hint">
       Необходим только при изменении почты.
     </p>
 
@@ -82,13 +82,13 @@
   <!-- СОХРАНЕНИЕ -->
 
   <%= form.submit "Сохранить изменения",
-      class: "growy-login-submit" %>
+      class: "youat-login-submit" %>
 
 
   <!-- ОТМЕНА -->
 
   <%= link_to "Отмена",
       profile_path,
-      class: "growy-profile-edit-cancel" %>
+      class: "youat-profile-edit-cancel" %>
 
 <% end %>

@@ -1,22 +1,22 @@
-<main class="growy-login-page">
+<main class="youat-login-page">
 
-  <section class="growy-login-card">
+  <section class="youat-login-card">
 
-    <h1 class="growy-login-title">
-      Вас пригласили в GROWY
+    <h1 class="youat-login-title">
+      Вас пригласили в YOU AT
     </h1>
 
-    <p class="growy-invite-description">
+    <p class="youat-invite-description">
       Создайте пароль, чтобы получить доступ
       к стажировкам и инсайтам.
     </p>
 
     <%= form_with(url: create_user_path,
-        class: "growy-login-form") do |form| %>
+        class: "youat-login-form") do |form| %>
 
       <%= form.hidden_field :token, value: @invite.token %>
 
-      <div class="growy-login-field">
+      <div class="youat-login-field">
 
         <%= form.label :email, "Почта" %>
 
@@ -26,7 +26,7 @@
 
       </div>
 
-      <div class="growy-login-field">
+      <div class="youat-login-field">
 
         <%= form.label :password, "Придумайте пароль" %>
 
@@ -38,7 +38,7 @@
       </div>
 
       <%= form.submit "Создать аккаунт",
-          class: "growy-login-submit" %>
+          class: "youat-login-submit" %>
 
     <% end %>
 

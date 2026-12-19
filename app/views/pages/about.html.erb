@@ -1,78 +1,74 @@
-<main class="growy-about">
+<main class="youat-about">
   
-  <section class="growy-about-hero" aria-labelledby="about-title">
+  <section class="youat-about-hero" aria-labelledby="about-title">
 
-    <div class="growy-about-hero-copy">
-      <h1 class="growy-about-hero-title" id="about-title">
-        GROWY — твой путь к первой
+    <div class="youat-about-hero-copy">
+      <h1 class="youat-about-hero-title" id="about-title">
+        YOU AT — твой путь к первой
         <br class="about-desktop-break">
-        дизайн-стажировке
+        <span class="youat-about-highlight">дизайн-стажировке</span>
       </h1>
 
-      <p class="growy-about-hero-description">
-        Найти стажировку — это только начало. Growy помогает
+      <p class="youat-about-hero-description">
+        Найти стажировку — это только начало. YOU AT помогает
         понять, чего ждать от отбора и как к нему подготовиться,
         на основе опыта кандидатов, которые уже прошли его
       </p>
 
-      <%= link_to "Найти стажировку", root_path,
-          class: "growy-about-button" %>
+      <%= link_to "Найти стажировку",
+          (user_signed_in? ? internships_path : root_path(anchor: "subscribe")),
+          class: "youat-about-button" %>
     </div>
 
-    <div class="growy-about-hero-art">
-      <%= image_tag "about/hero-intern.webp",
-          alt: "Стажёр GROWY с рюкзаком",
-          loading: "eager" %>
-    </div>
-
-  </section>
+</section>
   
-  <section class="growy-about-features"
+  <div class="youat-about-content">
+  <section class="youat-about-features"
            aria-labelledby="features-title">
 
-    <p class="growy-about-eyebrow">
+    <p class="youat-about-eyebrow">
       Что внутри?
     </p>
 
-    <h2 class="growy-about-section-title" id="features-title">
+    <h2 class="youat-about-section-title" id="features-title">
       Всё для уверенного старта
     </h2>
 
-    <div class="growy-about-features-grid">
+    <div class="youat-about-features-grid">
 
       
-      <article class="growy-about-feature growy-about-feature--green
-                      growy-about-feature--internships">
+      <article class="youat-about-feature youat-about-feature--dark
+                      youat-about-feature--internships">
 
-        <div class="growy-about-feature-content">
-          <h3 class="growy-about-feature-title">
+        <div class="youat-about-feature-content">
+          <h3 class="youat-about-feature-title">
             Все стажировки<br>
             в одном месте
           </h3>
 
-          <p class="growy-about-feature-description">
+          <p class="youat-about-feature-description">
             Актуальные наборы, требования,
             ссылки на подачу заявки
           </p>
         </div>
 
         <%= image_tag "about/feature-internships.webp",
-            class: "growy-about-feature-image",
+            class: "youat-about-feature-image",
             alt: "",
             loading: "lazy" %>
       </article>
 
 
-      <article class="growy-about-feature growy-about-feature--white
-                      growy-about-feature--experience">
+      <article class="youat-about-feature youat-about-feature--light
+                      youat-about-feature--experience">
 
-        <div class="growy-about-feature-content">
-          <h3 class="growy-about-feature-title">
+        <div class="youat-about-feature-content">
+          <h3 class="youat-about-feature-title">
             Успешный опыт<br>
             кандидатов
           </h3>
 
-          <p class="growy-about-feature-description">
+          <p class="youat-about-feature-description">
             Вопросы с собеседований
             и реальные истории отбора
             на стажировку
@@ -80,22 +76,22 @@
         </div>
 
         <%= image_tag "about/feature-experience.webp",
-            class: "growy-about-feature-image",
+            class: "youat-about-feature-image",
             alt: "",
             loading: "lazy" %>
       </article>
 
 
-      <article class="growy-about-feature growy-about-feature--white
-                      growy-about-feature--checklists">
+      <article class="youat-about-feature youat-about-feature--light
+                      youat-about-feature--checklists">
 
-        <div class="growy-about-feature-content">
-          <h3 class="growy-about-feature-title">
+        <div class="youat-about-feature-content">
+          <h3 class="youat-about-feature-title">
             Чек-листы<br>
             для подготовки
           </h3>
 
-          <p class="growy-about-feature-description">
+          <p class="youat-about-feature-description">
             Что собрать в портфолио,
             что исправить в резюме,
             как отвечать на собесе
@@ -103,22 +99,22 @@
         </div>
 
         <%= image_tag "about/feature-checklists.webp",
-            class: "growy-about-feature-image",
+            class: "youat-about-feature-image",
             alt: "",
             loading: "lazy" %>
       </article>
 
 
-      <article class="growy-about-feature growy-about-feature--green
-                      growy-about-feature--notifications">
+      <article class="youat-about-feature youat-about-feature--dark
+                      youat-about-feature--notifications">
 
-        <div class="growy-about-feature-content">
-          <h3 class="growy-about-feature-title">
+        <div class="youat-about-feature-content">
+          <h3 class="youat-about-feature-title">
             Подписка<br>
             на фильтры
           </h3>
 
-          <p class="growy-about-feature-description">
+          <p class="youat-about-feature-description">
             Уведомления только
             о тех стажировках,
             которые тебе подходят
@@ -126,7 +122,7 @@
         </div>
 
         <%= image_tag "about/feature-notifications.webp",
-            class: "growy-about-feature-image",
+            class: "youat-about-feature-image",
             alt: "",
             loading: "lazy" %>
       </article>
@@ -135,33 +131,33 @@
   </section>
 
 
-  <section class="growy-about-steps"
+  <section class="youat-about-steps"
            aria-labelledby="steps-title">
 
-    <p class="growy-about-eyebrow">
+    <p class="youat-about-eyebrow">
       Как это работает?
     </p>
 
-    <h2 class="growy-about-section-title" id="steps-title">
+    <h2 class="youat-about-section-title" id="steps-title">
       От поиска до подачи заявки
     </h2>
 
-    <div class="growy-about-steps-grid">
+    <div class="youat-about-steps-grid">
 
 
-      <article class="growy-about-step growy-about-step--white">
+      <article class="youat-about-step youat-about-step--dark">
 
         <%= image_tag "about/step-1.webp",
-            class: "growy-about-step-number",
+            class: "youat-about-step-number",
             alt: "",
             loading: "lazy" %>
 
-        <div class="growy-about-step-content">
-          <h3 class="growy-about-step-title">
+        <div class="youat-about-step-content">
+          <h3 class="youat-about-step-title">
             Настрой фильтры
           </h3>
 
-          <p class="growy-about-step-description">
+          <p class="youat-about-step-description">
             Выбери нужное. Получай
             только релевантные
             стажировки
@@ -171,19 +167,19 @@
 
 
 
-      <article class="growy-about-step growy-about-step--green">
+      <article class="youat-about-step youat-about-step--accent">
 
         <%= image_tag "about/step-2.webp",
-            class: "growy-about-step-number",
+            class: "youat-about-step-number",
             alt: "",
             loading: "lazy" %>
 
-        <div class="growy-about-step-content">
-          <h3 class="growy-about-step-title">
+        <div class="youat-about-step-content">
+          <h3 class="youat-about-step-title">
             Изучи опыт
           </h3>
 
-          <p class="growy-about-step-description">
+          <p class="youat-about-step-description">
             Посмотри, как проходили
             отбор другие. Узнай,
             к чему готовиться
@@ -192,19 +188,19 @@
       </article>
 
 
-      <article class="growy-about-step growy-about-step--green">
+      <article class="youat-about-step youat-about-step--accent">
 
         <%= image_tag "about/step-3.webp",
-            class: "growy-about-step-number",
+            class: "youat-about-step-number",
             alt: "",
             loading: "lazy" %>
 
-        <div class="growy-about-step-content">
-          <h3 class="growy-about-step-title">
+        <div class="youat-about-step-content">
+          <h3 class="youat-about-step-title">
             Подготовься
           </h3>
 
-          <p class="growy-about-step-description">
+          <p class="youat-about-step-description">
             Используй чек-листы
             и рекомендации,
             отточи ответы
@@ -214,19 +210,19 @@
 
 
 
-      <article class="growy-about-step growy-about-step--white">
+      <article class="youat-about-step youat-about-step--dark">
 
         <%= image_tag "about/step-4.webp",
-            class: "growy-about-step-number",
+            class: "youat-about-step-number",
             alt: "",
             loading: "lazy" %>
 
-        <div class="growy-about-step-content">
-          <h3 class="growy-about-step-title">
+        <div class="youat-about-step-content">
+          <h3 class="youat-about-step-title">
             Отправь заявку
           </h3>
 
-          <p class="growy-about-step-description">
+          <p class="youat-about-step-description">
             Ты знаешь требования
             и свои сильные стороны.
             Осталось действовать
@@ -238,23 +234,25 @@
   </section>
 
 
-  <section class="growy-about-cta"
+  </div>
+
+  <section class="youat-about-cta"
            aria-labelledby="about-cta-title">
 
-    <p class="growy-about-eyebrow">
+    <p class="youat-about-eyebrow">
       Узнай, на что обращают внимание
     </p>
 
-    <h2 class="growy-about-section-title growy-about-cta-title"
+    <h2 class="youat-about-section-title youat-about-cta-title"
         id="about-cta-title">
       Начни готовиться к своей
       <br class="about-desktop-break">
-      первой дизайн-стажировке с Growy
+      первой дизайн-стажировке с YOU AT
     </h2>
 
     <%= link_to "Присоединиться",
         root_path(anchor: "subscribe"),
-        class: "growy-about-button growy-about-cta-button" %>
+        class: "youat-about-button youat-about-cta-button" %>
 
   </section>
 

@@ -1,4 +1,4 @@
-<main class="growy-profile">
+<main class="youat-profile">
 
   <% if user_signed_in? %>
 
@@ -8,14 +8,14 @@
 
     <!-- АВАТАРКА И ИМЯ -->
 
-    <section class="growy-profile-user">
+    <section class="youat-profile-user">
 
-      <div class="growy-profile-avatar">
-        <%= image_tag "profile/growy-profile.webp",
+      <div class="youat-profile-avatar">
+        <%= image_tag "profile/youat-profile.webp",
             alt: "Аватар пользователя" %>
       </div>
 
-      <h3 class="growy-profile-name">
+      <h3 class="youat-profile-name">
         <%= current_user.profile&.username.presence ||
             current_user.name.presence ||
             current_user.email.split("@").first %>
@@ -26,33 +26,33 @@
 
     <!-- КОНТАКТЫ -->
 
-    <section class="growy-profile-contacts">
+    <section class="youat-profile-contacts">
 
-      <h3 class="growy-profile-section-title">
+      <h3 class="youat-profile-section-title">
         Контакты
       </h3>
 
-      <div class="growy-profile-contact-list">
+      <div class="youat-profile-contact-list">
 
-        <div class="growy-profile-contact">
+        <div class="youat-profile-contact">
 
-          <h5 class="growy-profile-contact-label">
+          <h5 class="youat-profile-contact-label">
             Телефон для связи
           </h5>
 
-          <p class="growy-profile-contact-value">
+          <p class="youat-profile-contact-value">
             <%= current_user.phone.presence || "Не указан" %>
           </p>
 
         </div>
 
-        <div class="growy-profile-contact">
+        <div class="youat-profile-contact">
 
-          <h5 class="growy-profile-contact-label">
+          <h5 class="youat-profile-contact-label">
             Почта для связи
           </h5>
 
-          <p class="growy-profile-contact-value">
+          <p class="youat-profile-contact-value">
             <%= current_user.email %>
           </p>
 
@@ -62,23 +62,23 @@
 
       <%= link_to "Редактировать профиль",
           edit_profile_path,
-          class: "growy-profile-edit-button" %>
+          class: "youat-profile-edit-button" %>
 
     </section>
 
 
     <!-- ПРИГЛАШЕНИЯ -->
 
-    <section class="growy-profile-invites">
+    <section class="youat-profile-invites">
 
-      <h3 class="growy-profile-section-title">
+      <h3 class="youat-profile-section-title">
         Приглашения
       </h3>
 
       <% if current_user.invites.left.any? %>
 
-        <p class="growy-invite-description">
-          Пригласите друзей в GROWY.
+        <p class="youat-invite-description">
+          Пригласите друзей в YOU AT.
           Осталось приглашений:
           <%= current_user.invites.left.count %>
         </p>
@@ -88,7 +88,7 @@
 
       <% else %>
 
-        <p class="growy-invite-description">
+        <p class="youat-invite-description">
           Вы использовали все приглашения.
         </p>
 
@@ -99,13 +99,13 @@
 
     <!-- ИЗБРАННЫЕ ВАКАНСИИ -->
 
-    <section class="growy-profile-favorites">
+    <section class="youat-profile-favorites">
 
-      <h3 class="growy-profile-section-title">
+      <h3 class="youat-profile-section-title">
         Избранные вакансии
       </h3>
 
-      <div class="growy-profile-favorites-list">
+      <div class="youat-profile-favorites-list">
 
         <% if favorites.any? %>
 
@@ -123,16 +123,16 @@
               "Яндекс" => "#9e9e9e"
             }.fetch(company_name, "#91d77c") %>
 
-            <article class="growy-profile-card">
+            <article class="youat-profile-card">
 
               <!-- КОМПАНИЯ И СЕРДЕЧКО -->
 
-              <div class="growy-profile-card-top">
+              <div class="youat-profile-card-top">
 
-                <div class="growy-profile-card-company">
+                <div class="youat-profile-card-company">
 
                   <span
-                    class="growy-profile-company-dot"
+                    class="youat-profile-company-dot"
                     style="--profile-company-dot: <%= company_color %>"
                   ></span>
 
@@ -147,11 +147,11 @@
 
                 <%= form_with url: favorite_path(favorite),
                     method: :delete,
-                    class: "growy-profile-heart-form" do %>
+                    class: "youat-profile-heart-form" do %>
 
                   <button
                     type="submit"
-                    class="growy-profile-heart"
+                    class="youat-profile-heart"
                     aria-label="Убрать из избранного"
                     title="Убрать из избранного"
                   >
@@ -179,7 +179,7 @@
 
               <!-- НАЗВАНИЕ ВАКАНСИИ -->
 
-              <h3 class="growy-profile-card-title">
+              <h3 class="youat-profile-card-title">
 
                 <%= link_to internship.title,
                     internship_path(internship) %>
@@ -189,7 +189,7 @@
 
               <!-- ИНФОРМАЦИЯ -->
 
-              <p class="growy-profile-card-meta">
+              <p class="youat-profile-card-meta">
 
                 <%= [
                   internship.location,
@@ -205,7 +205,7 @@
 
         <% else %>
 
-          <div class="growy-profile-empty">
+          <div class="youat-profile-empty">
 
             <p>
               Пока здесь нет избранных вакансий.
@@ -213,7 +213,7 @@
 
             <%= link_to "Найти стажировку",
                 internships_path,
-                class: "growy-profile-empty-link" %>
+                class: "youat-profile-empty-link" %>
 
           </div>
 
@@ -226,24 +226,24 @@
 
     <!-- ВЫХОД ИЗ АККАУНТА -->
 
-    <div class="growy-profile-logout">
+    <div class="youat-profile-logout">
 
       <%= button_to "Выйти из аккаунта",
           destroy_user_session_path,
           method: :delete,
-          class: "growy-profile-logout-button" %>
+          class: "youat-profile-logout-button" %>
 
     </div>
 
   <% else %>
 
-    <section class="growy-profile-login">
+    <section class="youat-profile-login">
 
       <h3>Войдите, чтобы открыть профиль</h3>
 
       <%= link_to "Войти",
           new_user_session_path,
-          class: "growy-profile-empty-link" %>
+          class: "youat-profile-empty-link" %>
 
     </section>
 

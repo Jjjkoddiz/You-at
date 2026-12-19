@@ -1,582 +1,533 @@
-.growy-profile {
+/* YOU AT — profile. */
+.youat-profile {
   width: 100%;
   max-width: 880px;
   margin: 56px auto 0;
-
   color: var(--text);
   font-family: var(--font-body);
 }
 
-.growy-profile *,
-.growy-profile *::before,
-.growy-profile *::after {
+.youat-profile *,
+.youat-profile *::before,
+.youat-profile *::after {
   box-sizing: border-box;
 }
 
-.growy-profile-user {
+.youat-profile-user {
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
 }
 
-.growy-profile-avatar {
+.youat-profile-avatar {
   width: 104px;
   height: 104px;
   flex-shrink: 0;
-
   overflow: hidden;
   border-radius: 50%;
-  background: var(--green);
+  background: var(--accent);
 }
 
-.growy-profile-avatar img {
+.youat-profile-avatar img {
   display: block;
   width: 100%;
   height: 100%;
-
   object-fit: cover;
   object-position: center 25%;
 }
 
-.growy-profile-name {
+.youat-profile-name {
   margin: 16px 0 0;
-
   font-family: var(--font-body);
   font-size: var(--type-h3);
-  font-weight: 500;
+  font-weight: var(--weight-body);
   line-height: var(--line-h3);
 }
 
-.growy-profile-edit-button,
-.growy-profile-edit-button:visited {
+.youat-profile-edit-button,
+.youat-profile-edit-button:visited {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-
   margin-top: 24px;
   padding: 16px 30px;
-
-  background-color: #2d2d2d;
-  color: #ffffff;
-
+  color: var(--on-accent);
   border: none;
   border-radius: 20px;
-
   font-family: inherit;
   font-size: inherit;
-  font-weight: 500;
+  font-weight: var(--weight-body);
   line-height: 1.4;
   text-decoration: none;
-
   transition: background-color 0.2s ease;
+  background: var(--accent);
 }
 
-.growy-profile-edit-button:hover {
-  background-color: #191919;
-  color: #ffffff;
+.youat-profile-edit-button:hover {
+  color: var(--on-accent);
   text-decoration: none;
+  background: var(--accent-hover);
 }
 
-.growy-profile-contacts {
+.youat-profile-contacts {
   display: flex;
   flex-direction: column;
   align-items: center;
-
   margin-top: 48px;
   text-align: center;
 }
 
-.growy-profile-section-title {
+.youat-profile-section-title {
   margin: 0;
-
   font-family: var(--font-body);
   font-size: var(--type-h3);
-  font-weight: 500;
+  font-weight: var(--weight-body);
   line-height: var(--line-h3);
 }
 
-.growy-profile-contact-list {
+.youat-profile-contact-list {
   display: flex;
   flex-direction: column;
   gap: 16px;
-
   margin-top: 16px;
 }
 
-.growy-profile-contact {
+.youat-profile-contact {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 4px;
 }
 
-.growy-profile-contact-label {
+.youat-profile-contact-label {
   margin: 0;
-
   font-family: var(--font-body);
   font-size: var(--type-description);
-  font-weight: 500;
+  font-weight: var(--weight-body);
   line-height: var(--line-base);
-
   color: var(--muted);
 }
 
-.growy-profile-contact-value {
+.youat-profile-contact-value {
   margin: 0;
-
   font-family: var(--font-body);
   font-size: var(--type-base);
-  font-weight: 500;
+  font-weight: var(--weight-body);
   line-height: var(--line-base);
-
   color: var(--text);
   overflow-wrap: anywhere;
 }
 
-.growy-profile-favorites {
+.youat-profile-favorites {
   width: 100%;
   margin-top: 48px;
 }
 
-.growy-profile-favorites > .growy-profile-section-title {
+.youat-profile-favorites > .youat-profile-section-title {
   text-align: center;
 }
 
-.growy-profile-favorites-list {
+.youat-profile-favorites-list {
   display: flex;
   flex-direction: column;
   gap: 8px;
-
   width: 100%;
   margin-top: 16px;
 }
 
-.growy-profile-card {
+.youat-profile-card {
   width: 100%;
   min-height: 134px;
   padding: 20px;
-
   border-radius: 20px;
-  background: var(--white);
+  background: var(--surface);
 }
 
-.growy-profile-card-top {
+.youat-profile-card-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-
   gap: 16px;
   min-height: 24px;
 }
 
-.growy-profile-card-company {
+.youat-profile-card-company {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-
   min-width: 0;
-
   font-family: var(--font-body);
   font-size: var(--type-base);
-  font-weight: 500;
+  font-weight: var(--weight-body);
   line-height: var(--line-base);
-
   color: var(--muted);
 }
 
-.growy-profile-company-dot {
+.youat-profile-company-dot {
   display: block;
   flex: 0 0 20px;
-
   width: 20px;
   height: 20px;
-
   border-radius: 50%;
-  background: var(--profile-company-dot, #91d77c);
+  background: var(--profile-company-dot, var(--accent));
 }
 
-.growy-profile-heart-form {
+.youat-profile-heart-form {
   display: flex;
   align-items: center;
   justify-content: center;
-
   width: 24px;
   height: 24px;
   flex: 0 0 24px;
-
   margin: 0;
 }
 
-.growy-profile-heart {
+.youat-profile-heart {
   display: grid;
   place-items: center;
-
   width: 24px;
   height: 24px;
   padding: 0;
-
   border: none;
   background: transparent;
-
   color: var(--text);
   cursor: pointer;
-
   transition:
     color 0.2s ease,
     transform 0.2s ease;
 }
 
-.growy-profile-heart svg {
+.youat-profile-heart svg {
   display: block;
   width: 24px;
   height: 24px;
+  fill: var(--accent);
+  stroke: var(--accent);
 }
 
-.growy-profile-heart:hover {
-  color: var(--green);
+.youat-profile-heart:hover {
+  color: var(--accent);
   transform: scale(1.08);
 }
 
-.growy-profile-heart:focus-visible {
-  outline: 2px solid var(--green);
+.youat-profile-heart:focus-visible {
+  outline: 2px solid var(--accent);
   outline-offset: 4px;
   border-radius: 4px;
 }
 
 /* Название */
 
-.growy-profile-card-title {
+.youat-profile-card-title {
   margin: 12px 0 0;
-
   font-family: var(--font-body);
   font-size: var(--type-h3);
-  font-weight: 500;
+  font-weight: var(--weight-body);
   line-height: var(--line-h3);
-
   overflow-wrap: break-word;
 }
 
-.growy-profile-card-title a {
+.youat-profile-card-title a {
   color: inherit;
   text-decoration: none;
-
   transition: color 0.2s ease;
 }
 
-.growy-profile-card-title a:hover {
-  color: var(--green);
+.youat-profile-card-title a:hover {
+  color: var(--accent);
 }
 
-.growy-profile-card-meta {
+.youat-profile-card-meta {
   margin: 12px 0 0;
-
   font-family: var(--font-body);
   font-size: var(--type-base);
-  font-weight: 500;
+  font-weight: var(--weight-body);
   line-height: var(--line-base);
-
   color: var(--muted);
 }
 
-.growy-profile-empty {
+.youat-profile-empty {
   padding: 32px 24px;
-
   border-radius: 20px;
-  background: var(--white);
+  background: var(--surface);
   text-align: center;
 }
 
-.growy-profile-empty p {
+.youat-profile-empty p {
   margin: 0 0 20px;
 }
 
-.growy-profile-empty-link {
+.youat-profile-empty-link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-
   min-height: 48px;
   padding: 12px 24px;
-
   border-radius: 16px;
-  background: var(--text);
-  color: var(--white);
-
+  background: var(--accent);
+  color: var(--on-accent);
   font-size: var(--type-base);
   text-decoration: none;
 }
 
-.growy-profile-empty-link:hover {
-  background: #191919;
+.youat-profile-empty-link:hover {
+  background: var(--accent-hover);
+  color: var(--on-accent);
 }
 
-.growy-profile-login {
+.youat-profile-login {
   text-align: center;
 }
 
-.growy-profile-login h3 {
+.youat-profile-login h3 {
   margin: 0 0 24px;
 }
 
-.growy-page:has(.growy-profile) .growy-footer {
+.youat-page:has(.youat-profile) .youat-footer {
   width: 100%;
   max-width: 880px;
   margin: 48px auto 0;
 }
 
-.growy-profile-logout {
+.youat-profile-logout {
   display: flex;
   justify-content: flex-end;
   margin-top: 24px;
 }
 
-.growy-profile-logout-button {
+.youat-profile-logout-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-
   min-width: 170px;
   height: 44px;
   padding: 0 20px;
-
   border: none;
   border-radius: 12px;
-
-  background: var(--white);
+  background: var(--surface);
   color: var(--text);
-
   font-family: var(--font-body);
   font-size: var(--type-base);
-  font-weight: 500;
-
+  font-weight: var(--weight-body);
   cursor: pointer;
   transition:
     background-color 0.2s ease,
     color 0.2s ease;
 }
 
-.growy-profile-logout-button:hover {
-  background: #e0e0e0;
+.youat-profile-logout-button:hover {
+  background: var(--surface-hover);
 }
 
-.growy-profile-logout-button:focus-visible {
-  outline: 2px solid var(--green);
+.youat-profile-logout-button:focus-visible {
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
 /* ПРИГЛАШЕНИЯ */
 
-.growy-profile-invites {
+.youat-profile-invites {
   width: 100%;
   margin-top: 48px;
   padding: 32px 24px;
-
-  background: var(--white);
+  background: var(--surface);
   border-radius: 20px;
   text-align: center;
 }
 
-.growy-invite-description {
+.youat-invite-description {
   margin: 16px 0 24px;
-
   font-family: var(--font-body);
   font-size: var(--type-base);
   line-height: 1.4;
   color: var(--muted);
 }
 
-.growy-invite-form {
+.youat-invite-form {
   display: flex;
   justify-content: center;
   align-items: stretch;
   gap: 12px;
-
   max-width: 520px;
   margin: 0 auto;
 }
 
-.growy-invite-input {
+.youat-invite-input {
   flex: 1;
   min-width: 0;
   padding: 14px 20px;
-
-  border: 1px solid #d5d5d5;
+  border: 1px solid var(--border);
   border-radius: 16px;
-  background: var(--white);
-
+  background: var(--field-bg);
   font-family: inherit;
   font-size: var(--type-base);
   color: var(--text);
 }
 
-.growy-invite-input:focus {
-  outline: 1px solid var(--green);
-  border-color: var(--green);
+.youat-invite-input:focus {
+  outline: 1px solid var(--accent);
+  border-color: var(--accent);
 }
 
-.growy-invite-submit {
+.youat-invite-submit {
   min-height: 48px;
   padding: 12px 24px;
-
   border: none;
   border-radius: 16px;
-
-  background: var(--text);
-  color: var(--white);
-
+  background: var(--accent);
+  color: var(--on-accent);
   font-family: inherit;
   font-size: var(--type-base);
   cursor: pointer;
 }
 
-.growy-invite-submit:hover {
-  background: #191919;
+.youat-invite-submit:hover {
+  background: var(--accent-hover);
+  color: var(--on-accent);
 }
 
-.growy-invite-item {
+.youat-invite-item {
   margin-top: 12px;
   padding: 20px;
-
   border-radius: 16px;
-  background: var(--white);
+  background: var(--surface);
 }
 
 /* Редактирование пароля */
 
-.growy-profile-edit-card {
+.youat-login-card.youat-profile-edit-card {
   max-width: 520px;
 }
 
-.growy-profile-edit-card .growy-login-title {
+.youat-profile-edit-card .youat-login-title {
   margin-bottom: 28px;
-  font-size: clamp(32px, 4vw, 44px);
+  font-size: var(--type-h1);
 }
 
 /* Подтверждение пароля */
 
-.growy-profile-password-field {
+.youat-profile-password-field {
   margin-top: 4px;
   padding-top: 20px;
-  border-top: 1px solid #e5e5e5;
+  border-top: 1px solid var(--border);
 }
 
-.growy-profile-edit-hint {
+.youat-profile-edit-hint {
   margin: 0;
-
   font-family: var(--font-body);
-  font-size: 13px;
+  font-size: var(--type-description);
   line-height: 1.4;
-  color: #777777;
+  color: var(--muted);
 }
 
 /* Отмена */
 
-.growy-profile-edit-cancel {
+.youat-profile-edit-cancel {
   display: block;
   width: fit-content;
   margin: 0 auto;
-
   font-family: var(--font-body);
-  font-size: 14px;
-  font-weight: 500;
-
+  font-size: var(--type-base);
+  font-weight: var(--weight-body);
   color: var(--muted);
   text-align: center;
   text-decoration: none;
-
   transition: color 0.2s ease;
 }
 
-.growy-profile-edit-cancel:hover {
-  color: var(--green);
+.youat-profile-edit-cancel:hover {
+  color: var(--accent);
 }
 
 /* Ошибки заполнения формы */
 
-.growy-profile-edit-errors {
+.youat-profile-edit-errors {
   padding: 16px;
-
   border-radius: 12px;
-  background: #fce8e8;
-  color: #b73535;
-
+  background: var(--error-bg);
+  color: var(--error-text);
   font-size: 14px;
   line-height: 1.4;
 }
 
-.growy-profile-edit-errors ul {
+.youat-profile-edit-errors ul {
   margin: 0;
   padding-left: 18px;
 }
 
 @media (max-width: 1000px) {
-  .growy-profile {
+  .youat-profile {
     margin-top: 40px;
   }
 }
 
 @media (max-width: 700px) {
-  .growy-profile {
+  .youat-profile {
     margin-top: 32px;
   }
 
-  .growy-profile-contacts {
+  .youat-profile-contacts {
     margin-top: 36px;
   }
 
-  .growy-profile-favorites {
+  .youat-profile-favorites {
     margin-top: 40px;
   }
 
-  .growy-profile-card {
+  .youat-profile-card {
     min-height: 0;
     padding: 18px;
     border-radius: 15px;
   }
 
-  .growy-profile-card-title {
+  .youat-profile-card-title {
     font-size: 19px;
   }
 
-  .growy-profile-card-meta {
-    font-size: 14px;
+  .youat-profile-card-meta {
+    font-size: var(--type-base);
     line-height: 1.4;
   }
 
-  .growy-page:has(.growy-profile) .growy-footer {
+  .youat-page:has(.youat-profile) .youat-footer {
     margin-top: 48px;
   }
 
-  .growy-profile-logout {
+  .youat-profile-logout {
     justify-content: center;
   }
 
-  .growy-profile-invites {
+  .youat-profile-invites {
     margin-top: 36px;
     padding: 24px 20px;
   }
 
-  .growy-invite-form {
+  .youat-invite-form {
     flex-direction: column;
   }
 
-  .growy-profile-edit-card .growy-login-title {
+  .youat-profile-edit-card .youat-login-title {
     margin-bottom: 24px;
-    font-size: 36px;
+    font-size: var(--type-h1);
   }
 }
 
 @media (max-width: 360px) {
-  .growy-profile-card {
+  .youat-profile-card {
     padding: 16px;
   }
 
-  .growy-profile-card-title {
+  .youat-profile-card-title {
     font-size: 18px;
   }
 
-  .growy-profile-card-meta {
-    font-size: 13px;
+  .youat-profile-card-meta {
+    font-size: var(--type-base);
   }
+}
+
+.youat-invite-input::placeholder {
+  color: var(--muted);
+  opacity: 1;
 }

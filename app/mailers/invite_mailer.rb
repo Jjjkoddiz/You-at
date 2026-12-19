@@ -5,7 +5,7 @@ class InviteMailer < ApplicationMailer
 
     mail(
       to: params[:email],
-      subject: "Вас пригласили в GROWY"
+      subject: "Вас пригласили в YOU AT"
     )
   end
 

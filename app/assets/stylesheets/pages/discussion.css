@@ -1,40 +1,25 @@
-/* Обсуждение отбора */
-
+/* Обсуждение отбора — общая палитра и шрифты из basics.css. */
 .youat-discussion {
-  --discussion-bg: #ffffff;
-  --discussion-field: #f4f4f4;
-  --discussion-text: #2d2d2d;
-  --discussion-muted: #666666;
-  --discussion-accent: #b5fa71;
-  --discussion-border: #dedede;
-
   width: 100%;
-  max-width: 880px;
+  max-width: var(--content-width);
   margin: 64px auto 0;
-
-  color: var(--discussion-text);
-  font-family: var(--font-body, sans-serif);
-  font-size: 16px;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--type-base);
   line-height: 1.5;
 }
-
 .youat-discussion [hidden] {
   display: none !important;
 }
-
 .youat-discussion__heading h2 {
   margin: 0 0 12px;
-  font-size: 28px;
+  font-size: var(--type-h2);
   line-height: 1.2;
 }
-
 .youat-discussion__heading p {
   margin: 0;
-  color: var(--discussion-muted);
+  color: var(--muted);
 }
-
-/* Фильтры и кнопка «Написать» */
-
 .youat-discussion__toolbar {
   display: flex;
   align-items: center;
@@ -42,428 +27,346 @@
   gap: 16px;
   margin: 24px 0;
 }
-
 .youat-discussion__filters {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
-
 .youat-discussion__filter,
 .youat-discussion__kind span {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-
   min-height: 40px;
   padding: 8px 14px;
   border-radius: 10px;
-
-  background: var(--discussion-bg);
-  color: var(--discussion-text);
-
-  font-size: 14px;
-  line-height: 1.4;
+  background: var(--surface);
+  color: var(--text);
+  border: 0;
+  font-family: inherit;
+  font-weight: inherit;
   text-decoration: none;
+  cursor: pointer;
+  font-size: var(--type-base);
+  line-height: 1.4;
 }
-
 .youat-discussion__filter.is-active,
 .youat-discussion__kind input:checked + span {
-  background: var(--discussion-accent);
+  background: var(--accent);
+  color: var(--on-accent);
 }
-
 .youat-discussion__button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-
   min-height: 44px;
   padding: 10px 22px;
   border: 0;
   border-radius: 10px;
-
-  background: var(--discussion-accent);
-  color: var(--discussion-text);
-
+  background: var(--accent);
+  color: var(--on-accent);
   font: inherit;
-  font-size: 14px;
+  font-size: var(--type-base);
   line-height: 1.4;
-  white-space: nowrap;
-
   cursor: pointer;
+  white-space: normal;
+  text-align: center;
 }
-
 .youat-discussion__button:hover {
-  background: #a5ed5d;
+  background: var(--accent-hover);
 }
-
 .youat-discussion__button:disabled {
   opacity: 0.65;
   cursor: wait;
 }
-
-/* Карточки и форма публикации */
-
 .youat-discussion__list {
   display: grid;
   gap: 16px;
 }
-
 .youat-discussion__card,
 .youat-discussion__composer,
 .youat-discussion__empty {
   padding: 24px;
   border-radius: 16px;
-  background: var(--discussion-bg);
+  background: var(--surface);
 }
-
 .youat-discussion__card {
-  min-width: 0;
   scroll-margin-top: 24px;
+  min-width: 0;
 }
-
 .youat-discussion__composer {
   margin-bottom: 24px;
 }
-
 .youat-discussion__composer h3 {
   margin: 0 0 20px;
-  font-size: 21px;
+  font-size: var(--type-h3);
 }
-
 .youat-discussion__empty {
   margin: 0;
-  color: var(--discussion-muted);
+  color: var(--muted);
 }
-
-/* Автор */
-
 .youat-discussion__card-top {
   display: flex;
-  align-items: flex-start;
   justify-content: space-between;
+  align-items: flex-start;
   gap: 16px;
 }
-
 .youat-discussion__author {
   display: flex;
   align-items: center;
   gap: 10px;
   min-width: 0;
 }
-
 .youat-discussion__author > div {
   min-width: 0;
 }
-
 .youat-discussion__avatar {
   display: flex;
   align-items: center;
   justify-content: center;
-
   flex: 0 0 36px;
   width: 36px;
   height: 36px;
-
   border-radius: 50%;
-  background: var(--discussion-accent);
+  background: var(--accent);
+  color: var(--on-accent);
 }
-
 .youat-discussion__name {
   display: block;
-  font-size: 14px;
+  font-size: var(--type-base);
   overflow-wrap: anywhere;
 }
-
 .youat-discussion__date {
   display: block;
-  color: var(--discussion-muted);
-  font-size: 12px;
+  font-size: var(--type-description);
+  color: var(--muted);
 }
-
 .youat-discussion__badge {
   flex-shrink: 0;
-  color: var(--discussion-muted);
-  font-size: 12px;
+  font-size: var(--type-description);
+  color: var(--muted);
 }
-
-/* Текст публикации */
-
 .youat-discussion__title {
   margin: 18px 0 8px;
-  font-size: 20px;
+  font-size: var(--type-h3);
   line-height: 1.3;
   overflow-wrap: anywhere;
 }
-
 .youat-discussion__text {
   margin: 0;
-  font-size: 15px;
-  line-height: 1.5;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+  font-size: var(--type-base);
+  line-height: 1.5;
 }
-
-/* Удаление */
-
 .youat-discussion__delete-form {
   margin: 12px 0 0;
 }
-
 .youat-discussion__delete,
 .youat-discussion__link {
+  min-height: 40px;
   padding: 5px 0;
   border: 0;
   background: transparent;
-
-  color: var(--discussion-muted);
+  color: var(--muted);
   font: inherit;
-  font-size: 13px;
-
+  font-size: var(--type-base);
   cursor: pointer;
 }
-
 .youat-discussion__delete:hover {
-  color: #a12d2d;
+  color: var(--error-text);
 }
-
 .youat-discussion__link {
+  color: var(--text);
   padding: 10px 16px;
-  color: var(--discussion-text);
 }
-
-/* Ответы */
-
 .youat-discussion__thread {
   margin-top: 16px;
 }
-
 .youat-discussion__thread > summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-
+  min-height: 44px;
   padding: 8px 0;
   list-style: none;
-
-  color: var(--discussion-muted);
-  font-size: 13px;
-
+  font-size: var(--type-base);
+  color: var(--muted);
   cursor: pointer;
 }
-
 .youat-discussion__thread > summary::-webkit-details-marker {
   display: none;
 }
-
 .youat-discussion__thread-open,
 .youat-discussion__thread-close {
-  color: #267500;
+  color: var(--accent);
   text-align: right;
 }
-
 .youat-discussion__thread-close {
   display: none;
 }
-
 .youat-discussion__thread[open] > summary .youat-discussion__thread-open {
   display: none;
 }
-
 .youat-discussion__thread[open] > summary .youat-discussion__thread-close {
   display: inline;
 }
-
 .youat-discussion__replies {
   display: grid;
   gap: 16px;
 }
-
 .youat-discussion__reply {
   padding-top: 16px;
-  border-top: 1px solid var(--discussion-border);
+  border-top: 1px solid var(--border);
 }
-
 .youat-discussion__reply .youat-discussion__text {
   margin-top: 10px;
 }
-
 .youat-discussion__reply-form {
   margin-top: 18px;
 }
-
 .youat-discussion__reply-input {
   display: flex;
   align-items: flex-end;
   gap: 12px;
 }
-
 .youat-discussion__reply-input textarea {
   flex: 1;
   min-width: 0;
 }
-
-/* Поля формы */
-
 .youat-discussion__form {
   display: grid;
   gap: 18px;
 }
-
 .youat-discussion__kinds {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-
   margin: 0;
   padding: 0;
   border: 0;
 }
-
 .youat-discussion__kind {
   position: relative;
   cursor: pointer;
 }
-
 .youat-discussion__kind span {
-  background: var(--discussion-field);
+  background: var(--field-bg);
 }
-
 .youat-discussion__kind input,
 .youat-discussion__sr-only {
   position: absolute;
   width: 1px;
   height: 1px;
-
   padding: 0;
   margin: -1px;
-
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
 }
-
 .youat-discussion__field {
   display: grid;
   gap: 8px;
 }
-
 .youat-discussion__field label {
-  font-size: 14px;
+  font-size: var(--type-base);
 }
-
 .youat-discussion input[type="text"],
 .youat-discussion textarea {
   display: block;
   width: 100%;
   padding: 12px 14px;
-
-  border: 1px solid var(--discussion-border);
+  background: var(--field-bg);
+  color: var(--text);
+  border: 1px solid var(--border);
   border-radius: 10px;
-
-  background: var(--discussion-field);
-  color: var(--discussion-text);
-
   font: inherit;
-  font-size: 15px;
+  font-size: var(--type-base);
   line-height: 1.5;
 }
-
 .youat-discussion textarea {
   min-height: 96px;
   resize: vertical;
 }
-
 .youat-discussion input::placeholder,
 .youat-discussion textarea::placeholder {
-  color: var(--discussion-muted);
+  color: var(--muted);
   opacity: 1;
 }
-
 .youat-discussion__hint {
-  color: var(--discussion-muted);
-  font-size: 12px;
+  font-size: var(--type-description);
+  color: var(--muted);
 }
-
 .youat-discussion__form-actions {
   display: flex;
   align-items: center;
   justify-content: flex-end;
   gap: 10px;
 }
-
 .youat-discussion :is(a, button, input, textarea, summary):focus-visible,
 .youat-discussion__kind input:focus-visible + span {
-  outline: 2px solid #267500;
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
-
-/* Ошибки */
-
 .youat-discussion [aria-invalid="true"] {
-  border-color: #a12d2d;
+  border-color: var(--error-text);
 }
-
 .youat-discussion__errors {
   padding: 12px 16px;
   margin-bottom: 12px;
-
   border-radius: 10px;
-  background: #fff0f0;
-  color: #8a2424;
-
-  font-size: 14px;
+  color: var(--error-text);
+  background: var(--error-bg);
+  font-size: var(--type-base);
 }
-
 .youat-discussion__errors ul {
   margin: 0;
   padding-left: 20px;
 }
-
-/* Мобильная версия */
-
 @media (max-width: 700px) {
   .youat-discussion {
     margin-top: 40px;
   }
-
   .youat-discussion__heading h2 {
     font-size: 24px;
   }
-
   .youat-discussion__toolbar {
-    flex-direction: column;
     align-items: stretch;
+    flex-direction: column;
     gap: 12px;
   }
-
   .youat-discussion__filter {
     padding: 8px 12px;
   }
-
   .youat-discussion__card,
   .youat-discussion__composer,
   .youat-discussion__empty {
     padding: 18px;
   }
-
   .youat-discussion__card-top {
     flex-wrap: wrap;
     gap: 10px;
   }
-
   .youat-discussion__reply-input {
     flex-direction: column;
     align-items: stretch;
   }
-
   .youat-discussion__reply-input textarea {
     flex: auto;
   }
-
   .youat-discussion__form-actions {
     flex-wrap: wrap;
   }
+}
+
+.youat-discussion__filter:hover {
+  background: var(--surface-hover);
+}
+.youat-discussion__filter.is-active:hover {
+  background: var(--accent-hover);
+}
+.youat-discussion__link:hover {
+  color: var(--accent);
 }
