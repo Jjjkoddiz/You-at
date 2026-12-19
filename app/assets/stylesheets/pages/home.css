@@ -1,38 +1,67 @@
+.youat-subscribe-title span {
+  display: block;
+}
+
 .youat-hero {
+  position: relative;
+  display: block;
   width: 100%;
   max-width: var(--content-width);
+  height: 400px;
   min-height: 400px;
   margin: 24px auto 0;
-  display: grid;
-  grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
-  align-items: center;
   overflow: hidden;
   border-radius: 16px;
   background: var(--surface);
 }
-.youat-hero-content {
-  min-width: 0;
-  padding: 36px 0 36px 32px;
-  position: relative;
-  z-index: 1;
+
+.youat-hero::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  left: 430px;
+  top: -66px;
+  width: 452px;
+  height: 442px;
+  border-radius: 14px;
+
+  background: linear-gradient(135deg, #e7ffac 0%, #bcfa38 45%, #72c624 100%);
+
+  transform: rotate(-25deg);
+  transform-origin: 0 0;
 }
+
+.youat-hero-content {
+  position: absolute;
+  z-index: 2;
+  left: 54px;
+  top: 50%;
+  width: 411px;
+  padding: 0;
+  margin: 0;
+  transform: translateY(-50%);
+}
+
 .youat-hero-content h1 {
+  max-width: 411px;
   margin: 0;
   font-family: var(--font-display);
-  font-size: var(--type-h1);
+  font-size: 37px;
   font-weight: var(--weight-display);
-  line-height: var(--line-h1);
-  overflow-wrap: anywhere;
+  line-height: 1.2;
+  overflow-wrap: normal;
 }
+
 .youat-hero-content p {
-  max-width: 400px;
+  max-width: 360px;
   margin: 20px 0 0;
+  line-height: 1.3;
 }
+
 .youat-hero-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  max-width: 100%;
   min-height: 54px;
   margin-top: 24px;
   padding: 12px 24px;
@@ -42,21 +71,28 @@
   text-decoration: none;
   text-align: center;
 }
+
 .youat-hero-button:hover {
   background: var(--accent-hover);
 }
+
 .youat-hero-visual {
-  width: 100%;
-  height: 400px;
-  min-width: 0;
-  overflow: hidden;
+  position: absolute;
+  z-index: 1;
+  left: 497px;
+  top: 16px;
+  width: 383px;
+  height: 367px;
+  pointer-events: none;
 }
+
 .youat-hero-visual img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
 }
+
 .youat-subscribe {
   width: 100%;
   max-width: var(--content-width);
@@ -126,33 +162,111 @@
 .youat-subscribe-form input[type="submit"]:hover {
   background: var(--accent-hover);
 }
+
 @media (max-width: 700px) {
+  /* Карточка */
   .youat-hero {
-    min-height: 0;
-    margin-top: 20px;
-    grid-template-columns: minmax(0, 1fr);
-    border-radius: 13px;
-  }
-  .youat-hero-content {
-    padding: 28px 24px 0;
-  }
-  .youat-hero-content p {
-    max-width: none;
-    margin-top: 16px;
-  }
-  .youat-hero-visual {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
     height: auto;
-    aspect-ratio: 426 / 340;
+    min-height: 0;
+    margin: 16px auto 0;
+    overflow: hidden;
   }
+
+  /* Зелёная подложка */
+  .youat-hero::before {
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 260px;
+
+    background: linear-gradient(120deg, #e7ffac 0%, #bcfa38 50%, #72c624 100%);
+
+    transform: none;
+    border-radius: 14px;
+
+    /* Скругление диагонального контура */
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 280' preserveAspectRatio='none'%3E%3Cpath fill='white' d='M14 0 H386 Q400 0 400 14 V139 Q400 154 387 160 L160 276 Q146 283 138 269 L2 22 Q-6 0 14 0 Z'/%3E%3C/svg%3E");
+
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 280' preserveAspectRatio='none'%3E%3Cpath fill='white' d='M14 0 H386 Q400 0 400 14 V139 Q400 154 387 160 L160 276 Q146 283 138 269 L2 22 Q-6 0 14 0 Z'/%3E%3C/svg%3E");
+
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
+
+  /* Изображение — над текстом */
+  .youat-hero-visual {
+    order: -1;
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+    height: 280px;
+    flex: 0 0 280px;
+    margin: 0;
+    z-index: 1;
+  }
+
+  .youat-hero-visual img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: right center;
+  }
+
+  /* Текстовый блок */
+  .youat-hero-content {
+    order: 1;
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+    margin: 0;
+    padding: 24px 24px 28px;
+    transform: none;
+    z-index: 2;
+  }
+
+  /* Заголовок */
+  .youat-hero-content h1 {
+    max-width: 100%;
+    font-size: 26px;
+    line-height: 1.1;
+  }
+
+  /* Описание */
+  .youat-hero-content p {
+    max-width: 100%;
+    margin-top: 16px;
+    font-size: 16px;
+    line-height: 1.3;
+  }
+
+  /* Кнопка */
+  .youat-hero-button {
+    display: flex;
+    width: 100%;
+    max-width: none;
+    margin-top: 20px;
+  }
+
+  /* Блок подписки */
   .youat-subscribe {
     min-height: 0;
     padding: 28px 20px;
-    border-radius: 13px;
+    margin-top: 16px;
   }
+
+  .youat-subscribe-content {
+    width: 100%;
+  }
+
   .youat-subscribe-form input[type="email"] {
-    height: 54px;
-  }
-  .desktop-break {
-    display: none;
+    height: 58px;
   }
 }
