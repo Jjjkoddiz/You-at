@@ -1,0 +1,186 @@
+<article class="youat-discussion__card"
+         id="<%= dom_id(thread) %>">
+
+  <div class="youat-discussion__card-top">
+
+    <div class="youat-discussion__author">
+
+      <span class="youat-discussion__avatar" aria-hidden="true">
+        <%= discussion_author(thread.user).first.upcase %>
+      </span>
+
+      <div>
+
+        <span class="youat-discussion__name">
+          <%= discussion_author(thread.user) %>
+        </span>
+
+        <time class="youat-discussion__date"
+              datetime="<%= thread.created_at.iso8601 %>">
+          <%= thread.created_at.in_time_zone.strftime("%d.%m.%Y, %H:%M") %>
+        </time>
+
+      </div>
+
+    </div>
+
+    <span class="youat-discussion__badge">
+      <%= discussion_kind(thread.kind) %>
+    </span>
+
+  </div>
+
+  <h3 class="youat-discussion__title">
+    <%= thread.title %>
+  </h3>
+
+  <p class="youat-discussion__text"><%= thread.body %></p>
+
+  <% if can?(:destroy, thread) %>
+
+    <%= button_to "Удалить публикацию",
+        internship_comment_path(@internship, thread),
+        method: :delete,
+        params: { discussion: @discussion_filter },
+        class: "youat-discussion__delete",
+        form: {
+          class: "youat-discussion__delete-form",
+          data: {
+            turbo_confirm: "Удалить публикацию вместе со всеми ответами?"
+          }
+        } %>
+
+  <% end %>
+
+  <%= tag.details(
+        class: "youat-discussion__thread",
+        open: @discussion_open_id == thread.id.to_s
+      ) do %>
+
+    <summary>
+
+      <span>
+        <%= discussion_reply_count(thread.replies.size) %>
+      </span>
+
+      <span class="youat-discussion__thread-open">
+        <%= thread.replies.any? ? "Показать ответы" : "Ответить" %>
+      </span>
+
+      <span class="youat-discussion__thread-close">
+        Скрыть ответы
+      </span>
+
+    </summary>
+
+    <div class="youat-discussion__replies">
+
+      <% thread.replies.each do |reply| %>
+
+        <div class="youat-discussion__reply"
+             id="<%= dom_id(reply) %>">
+
+          <div class="youat-discussion__author">
+
+            <span class="youat-discussion__avatar" aria-hidden="true">
+              <%= discussion_author(reply.user).first.upcase %>
+            </span>
+
+            <div>
+
+              <span class="youat-discussion__name">
+                <%= discussion_author(reply.user) %>
+              </span>
+
+              <time class="youat-discussion__date"
+                    datetime="<%= reply.created_at.iso8601 %>">
+                <%= reply.created_at.in_time_zone.strftime("%d.%m.%Y, %H:%M") %>
+              </time>
+
+            </div>
+
+          </div>
+
+          <p class="youat-discussion__text"><%= reply.body %></p>
+
+          <% if can?(:destroy, reply) %>
+
+            <%= button_to "Удалить ответ",
+                internship_comment_path(@internship, reply),
+                method: :delete,
+                params: { discussion: @discussion_filter },
+                class: "youat-discussion__delete",
+                form: {
+                  class: "youat-discussion__delete-form",
+                  data: {
+                    turbo_confirm: "Удалить ответ?"
+                  }
+                } %>
+
+          <% end %>
+
+        </div>
+
+      <% end %>
+
+    </div>
+
+    <% reply_form = if @discussion_reply_form&.comment_id == thread.id
+         @discussion_reply_form
+       else
+         Comment.new(comment_id: thread.id)
+       end %>
+
+    <%= form_with(
+          model: reply_form,
+          url: internship_comments_path(@internship),
+          namespace: "reply_#{thread.id}",
+          class: "youat-discussion__reply-form"
+        ) do |form| %>
+
+      <%= form.hidden_field :comment_id, value: thread.id %>
+
+      <%= hidden_field_tag :discussion, @discussion_filter, id: nil %>
+
+      <% if reply_form.errors.any? %>
+
+        <div class="youat-discussion__errors" role="alert">
+
+          <ul>
+            <% reply_form.errors.each do |error| %>
+              <li><%= error.message %></li>
+            <% end %>
+          </ul>
+
+        </div>
+
+      <% end %>
+
+      <div class="youat-discussion__reply-input">
+
+        <%= form.label :body,
+            "Ответ на публикацию «#{thread.title}»",
+            class: "youat-discussion__sr-only" %>
+
+        <%= form.text_area :body,
+            required: true,
+            maxlength: 3000,
+            rows: 3,
+            placeholder: "Напишите ответ…",
+            aria: {
+              invalid: reply_form.errors[:body].any?
+            } %>
+
+        <%= form.submit "Отправить",
+            class: "youat-discussion__button",
+            data: {
+              turbo_submits_with: "Отправляем…"
+            } %>
+
+      </div>
+
+    <% end %>
+
+  <% end %>
+
+</article>

@@ -1,4 +1,6 @@
 class InternshipsController < ApplicationController
+  include InternshipDiscussion
+
   before_action :authenticate_user!
 
   def index
@@ -11,5 +13,7 @@ class InternshipsController < ApplicationController
 
   def show
     @internship = Internship.find(params.expect(:id))
+
+    prepare_discussion
   end
 end

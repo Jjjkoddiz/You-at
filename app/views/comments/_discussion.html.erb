@@ -1,0 +1,200 @@
+<section class="youat-discussion"
+         id="discussion"
+         data-controller="discussion">
+
+  <div class="youat-discussion__heading">
+    <h2>Обсуждение отбора</h2>
+
+    <p>
+      Задавайте вопросы о прохождении отбора
+      и делитесь опытом с другими кандидатами.
+    </p>
+  </div>
+
+  <div class="youat-discussion__toolbar">
+
+    <nav class="youat-discussion__filters"
+         aria-label="Тип публикации">
+
+      <% [
+        ["all", "Все"],
+        ["question", "Вопросы"],
+        ["experience", "Личный опыт"]
+      ].each do |value, label| %>
+
+        <%= link_to label,
+            internship_path(
+              @internship,
+              discussion: value,
+              anchor: "discussion"
+            ),
+            class: "youat-discussion__filter #{'is-active' if @discussion_filter == value}",
+            aria: {
+              current: (@discussion_filter == value ? "page" : nil)
+            } %>
+
+      <% end %>
+
+    </nav>
+
+    <button type="button"
+            class="youat-discussion__button"
+            data-action="discussion#openForm"
+            data-discussion-target="openButton"
+            aria-controls="discussion-composer"
+            aria-expanded="<%= @discussion_form.errors.any? %>">
+      Написать
+    </button>
+
+  </div>
+
+  <%= tag.div(
+        id: "discussion-composer",
+        class: "youat-discussion__composer",
+        hidden: @discussion_form.errors.empty?,
+        data: { discussion_target: "composer" }
+      ) do %>
+
+    <h3>Новая публикация</h3>
+
+    <%= form_with(
+          model: @discussion_form,
+          url: internship_comments_path(@internship),
+          namespace: "discussion_post",
+          class: "youat-discussion__form",
+          data: { discussion_target: "form" }
+        ) do |form| %>
+
+      <%= hidden_field_tag :discussion, @discussion_filter, id: nil %>
+
+      <% if @discussion_form.errors.any? %>
+
+        <div class="youat-discussion__errors"
+             role="alert"
+             data-discussion-errors>
+
+          <ul>
+            <% @discussion_form.errors.each do |error| %>
+              <li><%= error.message %></li>
+            <% end %>
+          </ul>
+
+        </div>
+
+      <% end %>
+
+      <fieldset class="youat-discussion__kinds">
+
+        <legend class="youat-discussion__sr-only">
+          Тип публикации
+        </legend>
+
+        <% [
+          ["question", "Задать вопрос"],
+          ["experience", "Поделиться опытом"]
+        ].each do |value, label| %>
+
+          <label class="youat-discussion__kind">
+
+            <%= form.radio_button :kind, value,
+                required: true,
+                data: {
+                  action: "change->discussion#changeKind",
+                  discussion_target: "kind"
+                } %>
+
+            <span><%= label %></span>
+
+          </label>
+
+        <% end %>
+
+      </fieldset>
+
+      <div class="youat-discussion__field">
+
+        <%= form.label :title, "Заголовок" %>
+
+        <%= form.text_field :title,
+            required: true,
+            maxlength: 120,
+            placeholder: "Например, сколько проектов нужно в портфолио?",
+            aria: {
+              invalid: @discussion_form.errors[:title].any?
+            },
+            data: {
+              discussion_target: "titleInput"
+            } %>
+
+      </div>
+
+      <div class="youat-discussion__field">
+
+        <%= form.label :body,
+            @discussion_form.kind == "experience" ? "Ваш опыт" : "Ваш вопрос",
+            data: {
+              discussion_target: "bodyLabel"
+            } %>
+
+        <%= form.text_area :body,
+            required: true,
+            maxlength: 3000,
+            rows: 4,
+            placeholder: "Что вы хотите узнать об отборе?",
+            aria: {
+              invalid: @discussion_form.errors[:body].any?
+            },
+            data: {
+              discussion_target: "bodyInput"
+            } %>
+
+        <span class="youat-discussion__hint">
+          До 3000 символов.
+        </span>
+
+      </div>
+
+      <div class="youat-discussion__form-actions">
+
+        <button type="button"
+                class="youat-discussion__link"
+                data-action="discussion#cancelForm">
+          Отмена
+        </button>
+
+        <%= form.submit "Опубликовать",
+            class: "youat-discussion__button",
+            data: {
+              turbo_submits_with: "Публикуем…"
+            } %>
+
+      </div>
+
+    <% end %>
+
+  <% end %>
+
+  <div class="youat-discussion__list">
+
+    <% if @discussion_threads.any? %>
+
+      <%= render partial: "comments/thread",
+          collection: @discussion_threads,
+          as: :thread %>
+
+    <% else %>
+
+      <p class="youat-discussion__empty">
+        <% if @discussion_filter == "all" %>
+          Пока здесь нет публикаций.
+          Задайте первый вопрос или поделитесь опытом.
+        <% else %>
+          В этом разделе пока нет публикаций.
+        <% end %>
+      </p>
+
+    <% end %>
+
+  </div>
+
+</section>

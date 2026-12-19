@@ -8,8 +8,11 @@ Rails.application.routes.draw do
 
   resources :subscriptions, only: :create
 
-  # Маршруты для обычных пользователей
-  resources :internships, only: [:index, :show]
+  # Стажировки и обсуждения для вошедших пользователей
+  resources :internships, only: [:index, :show] do
+    resources :comments, only: [:create, :destroy]
+  end
+
   resources :favorites, only: [:create, :destroy]
 
   # Профиль

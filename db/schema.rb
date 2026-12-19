@@ -10,7 +10,21 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_07_200017) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_19_092004) do
+  create_table "comments", force: :cascade do |t|
+    t.integer "internship_id", null: false
+    t.integer "user_id", null: false
+    t.integer "comment_id"
+    t.string "kind", default: "question", null: false
+    t.string "title"
+    t.text "body", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["comment_id"], name: "index_comments_on_comment_id"
+    t.index ["internship_id"], name: "index_comments_on_internship_id"
+    t.index ["user_id"], name: "index_comments_on_user_id"
+  end
+
   create_table "companies", force: :cascade do |t|
     t.string "name"
     t.text "description"
@@ -84,6 +98,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_07_200017) do
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
 
+  add_foreign_key "comments", "comments"
+  add_foreign_key "comments", "internships"
+  add_foreign_key "comments", "users"
   add_foreign_key "favorites", "internships"
   add_foreign_key "favorites", "users"
   add_foreign_key "internships", "companies"
