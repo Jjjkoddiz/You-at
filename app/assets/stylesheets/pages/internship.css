@@ -1,4 +1,7 @@
-/* YOU AT — internship. */
+.youat-page:has(.youat-detail) {
+  overflow-x: clip;
+}
+
 .youat-detail {
   --detail-width: 880px;
   --card-paper: #fcfcfc;
@@ -457,12 +460,16 @@
     background: #b1b1b1;
   }
 
-  .youat-detail-stage:not(.is-flipped):hover .youat-detail-stage-front .youat-detail-stage-toggle {
+  .youat-detail-stage:not(.is-flipped):hover
+    .youat-detail-stage-front
+    .youat-detail-stage-toggle {
     background: var(--card-paper);
     border-color: var(--card-paper);
   }
 
-  .youat-detail-stage:not(.is-flipped):hover .youat-detail-stage-front .youat-detail-stage-toggle::after {
+  .youat-detail-stage:not(.is-flipped):hover
+    .youat-detail-stage-front
+    .youat-detail-stage-toggle::after {
     content: "×";
   }
 }
@@ -558,7 +565,6 @@
   max-width: none;
   max-height: none;
   object-fit: contain;
-
 }
 
 .youat-detail-quality h3 {
@@ -985,7 +991,8 @@
   }
 
   .youat-detail-insights-title {
-    font: var(--weight-display) clamp(21px, 5.6vw, 27px)/1.15 var(--font-display);
+    font: var(--weight-display) clamp(21px, 5.6vw, 27px)/1.15
+      var(--font-display);
   }
 
   .youat-detail-insights-title span {
@@ -1056,4 +1063,3 @@
     transition-duration: 0s;
   }
 }
-
