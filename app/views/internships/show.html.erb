@@ -325,7 +325,7 @@
 
       <div class="youat-detail-heading">
 
-        <h1><%= @internship.title %></h1>
+        <h1><%= @internship.title.gsub(/(?<=[[:alpha:]])-(?=[[:alpha:]])/, "‑").gsub("в Яндекс Поиск", "в Яндекс Поиск") %></h1>
 
         <!-- ИЗБРАННОЕ -->
 
@@ -492,7 +492,7 @@
           class="youat-detail-insights-title"
           id="youat-insights-title"
         >
-          Инсайты от YOU AT
+          Инсайты <span>от YOU AT</span>
         </h2>
 
 

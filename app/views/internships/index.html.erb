@@ -1,6 +1,6 @@
 <%
   filter_groups = [
-    { key: 'design', label: 'Направление дизайна', search: 'Какой дизайн',
+    { key: 'design', label: 'Направление', search: 'Какой дизайн',
       options: ['Коммуникационный', 'Продуктовый'] },
     { key: 'skills', label: 'Навыки', search: 'Какие навыки есть',
       options: [
@@ -29,7 +29,7 @@
 <main class="internships-page" data-internships>
 
   <section class="internships-discovery" aria-label="Поиск стажировок">
-    <h1 class="visually-hidden">Что, если найти себя на YOU AT</h1>
+    <h1 class="visually-hidden">Что, если найти себя на you at</h1>
     <form class="internships-search" role="search" data-search-form>
       <button class="internships-search-submit" type="submit" aria-label="Найти стажировки">
         <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
@@ -37,16 +37,21 @@
           <path d="m16 16 5 5" />
         </svg>
       </button>
+      <div class="internships-search-entry">
       <input
         class="internships-search-input"
         data-search-input
         type="text"
         name="q"
         aria-label="Поиск по вакансиям"
-        placeholder="Что, если найти себя на YOU AT"
+        placeholder=" "
         autocomplete="off"
         spellcheck="false"
       >
+        <span class="internships-search-prompt" aria-hidden="true">Что, если найти себя на you at</span>
+      </div>
+      <button type="button" class="internships-search-clear" data-clear-query aria-label="Очистить поисковый запрос" hidden>×</button>
+      <button type="submit" class="internships-search-find" data-find-query hidden>Найти</button>
     </form>
 
     <div class="internships-suggestions" aria-label="Быстрые фильтры">
@@ -54,10 +59,10 @@
         <button type="button" class="internships-suggestion" data-chip-filter="design" data-chip-value="Коммуникационный">Коммуникационный дизайн</button>
         <button type="button" class="internships-suggestion" data-chip-filter="design" data-chip-value="Продуктовый">Продуктовый дизайн</button>
         <button type="button" class="internships-suggestion" data-chip-filter="company" data-chip-value="Яндекс">Яндекс</button>
-      </div>
-      <div class="internships-suggestion-row">
         <button type="button" class="internships-suggestion" data-chip-filter="format" data-chip-value="Удалённо">Удалённая работа</button>
         <button type="button" class="internships-suggestion" data-chip-filter="city" data-chip-value="Москва">Москва</button>
+      </div>
+      <div class="internships-suggestion-row">
         <button type="button" class="internships-suggestion internships-suggestion--all" data-reset-all>
           Все вакансии
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -99,11 +104,12 @@
             </div>
 
             <div id="internships-popup-<%= group[:key] %>" class="internships-filter-popup" data-filter-popup hidden>
-              <label class="internships-filter-search-wrap">
+              <div class="internships-filter-search-wrap">
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.7" /><path d="m15.5 15.5 5 5" /></svg>
                 <input type="text" class="internships-filter-search" data-filter-search
                   placeholder="<%= group[:search] %>" aria-label="Поиск: <%= group[:label] %>" autocomplete="off">
-              </label>
+                <button type="button" class="internships-option-clear" data-clear-option-query aria-label="Очистить поиск по вариантам" hidden>×</button>
+              </div>
 
               <div class="internships-filter-options" data-filter-options>
                 <% group[:options].each do |option| %>
@@ -137,7 +143,7 @@
       <div class="internships-cards" data-cards>
         <% @internships.each do |internship| %>
           <% company_name = internship.company.name %>
-          <% company_color = { "Авито" => "#9e9e9e", "Яндекс" => "#91d77c" }.fetch(company_name, "#9e9e9e") %>
+          <% company_color = { "Авито" => "#9e9e9e", "Яндекс" => "#BEFA36", "Поиск с Алисой AI" => "#BEFA36" }.fetch(company_name, "#9e9e9e") %>
           <% internship_format = internship.format == "Офис" ? "В офисе" : internship.format %>
           <% internship_design = "Продуктовый" %>
           <% favorite = @favorites_by_internship_id[internship.id] %>

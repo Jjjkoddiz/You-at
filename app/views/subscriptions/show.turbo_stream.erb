@@ -1,1 +1,5 @@
 <%= turbo_stream.replace "new_subscription", partial: "success" %>
+<% if @subscriptions %>
+  <%= turbo_stream.replace "subscriptions", partial: "admin/subscriptions/list",
+        locals: { subscriptions: @subscriptions } %>
+<% end %>

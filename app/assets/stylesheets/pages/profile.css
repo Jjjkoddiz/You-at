@@ -170,7 +170,7 @@
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: var(--profile-company-dot, var(--accent));
+  background: var(--profile-company-dot, #9e9e9e);
 }
 
 .youat-profile-heart-form {
@@ -212,7 +212,7 @@
 }
 
 .youat-profile-heart:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px dashed var(--text);
   outline-offset: 4px;
   border-radius: 4px;
 }
@@ -292,7 +292,7 @@
 
 .youat-profile-logout {
   display: flex;
-  justify-content: flex-end;
+  justify-content: center;
   margin-top: 24px;
 }
 
@@ -321,7 +321,7 @@
 }
 
 .youat-profile-logout-button:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px dashed var(--text);
   outline-offset: 3px;
 }
 
@@ -345,36 +345,35 @@
 }
 
 .youat-invite-form {
-  display: flex;
+  display: grid;
   justify-content: center;
-  align-items: stretch;
-  gap: 12px;
-  max-width: 520px;
+  align-items: center;
+  gap: 16px;
+  max-width: 672px;
   margin: 0 auto;
+  grid-template-columns: minmax(0, 360px) minmax(0, 296px);
 }
 
 .youat-invite-input {
-  flex: 1;
+
   min-width: 0;
   padding: 14px 20px;
-  border: 1px solid var(--border);
-  border-radius: 16px;
+  border: 0;
+  border-radius: 10px;
   background: var(--field-bg);
   font-family: inherit;
   font-size: var(--type-base);
   color: var(--text);
+  width: 100%;
+  height: 58px;
 }
 
-.youat-invite-input:focus {
-  outline: 1px solid var(--accent);
-  border-color: var(--accent);
-}
 
 .youat-invite-submit {
-  min-height: 48px;
+  min-height: 54px;
   padding: 12px 24px;
   border: none;
-  border-radius: 16px;
+  border-radius: 20px;
   background: var(--accent);
   color: var(--on-accent);
   font-family: inherit;
@@ -402,7 +401,7 @@
 
 .youat-profile-edit-card .youat-login-title {
   margin-bottom: 28px;
-  font-size: var(--type-h1);
+  font-size: clamp(16px, 7.75cqi, 37px);
 }
 
 /* Подтверждение пароля */
@@ -410,7 +409,6 @@
 .youat-profile-password-field {
   margin-top: 4px;
   padding-top: 20px;
-  border-top: 1px solid var(--border);
 }
 
 .youat-profile-edit-hint {
@@ -494,9 +492,6 @@
     margin-top: 48px;
   }
 
-  .youat-profile-logout {
-    justify-content: center;
-  }
 
   .youat-profile-invites {
     margin-top: 36px;
@@ -504,12 +499,11 @@
   }
 
   .youat-invite-form {
-    flex-direction: column;
+    grid-template-columns: 1fr;
   }
 
   .youat-profile-edit-card .youat-login-title {
     margin-bottom: 24px;
-    font-size: var(--type-h1);
   }
 }
 

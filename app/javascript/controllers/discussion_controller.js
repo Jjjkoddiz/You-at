@@ -14,18 +14,29 @@ export default class extends Controller {
   connect() {
     this.changeKind();
 
-    this.openButtonTarget.setAttribute(
-      "aria-expanded",
-      String(!this.composerTarget.hidden),
-    );
+    if (this.formTarget.querySelector("[data-discussion-errors]")) {
+      this.openForm();
+    }
   }
 
   openForm() {
-    this.composerTarget.hidden = false;
-
+    if (!this.composerTarget.open) this.composerTarget.showModal();
     this.openButtonTarget.setAttribute("aria-expanded", "true");
-
     this.titleInputTarget.focus();
+  }
+
+  onCancel(event) {
+    event.preventDefault();
+    this.cancelForm();
+  }
+
+  onClose() {
+    this.openButtonTarget.setAttribute("aria-expanded", "false");
+    this.openButtonTarget.focus();
+  }
+
+  beforeCache() {
+    if (this.composerTarget.open) this.cancelForm();
   }
 
   cancelForm() {
@@ -46,10 +57,9 @@ export default class extends Controller {
 
     this.changeKind();
 
-    this.composerTarget.hidden = true;
+    this.composerTarget.close();
 
     this.openButtonTarget.setAttribute("aria-expanded", "false");
-    this.openButtonTarget.focus();
   }
 
   changeKind() {

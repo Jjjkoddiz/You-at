@@ -1,0 +1,11 @@
+<%= render "pages/home_hero" %>
+
+<section class="youat-subscribe" id="subscribe" aria-labelledby="subscribe-title">
+  <div class="youat-subscribe-content">
+    <h2 class="youat-subscribe-title" id="subscribe-title">
+      <span>Узнайте первыми о запуске!</span>
+      <span>Будем присылать только полезную информацию</span>
+    </h2>
+    <%= render "subscriptions/form", admin_subscription_list: local_assigns.fetch(:admin_subscription_list, false) %>
+  </div>
+</section>

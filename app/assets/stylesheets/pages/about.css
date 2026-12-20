@@ -1,303 +1,379 @@
-.youat-about {
-  width: 100%;
-  position: relative;
-}
+/* «О нас». Цвета и шрифты заданы в basics.css. */
 .youat-page:has(.youat-about) {
   overflow-x: clip;
 }
-.youat-page:has(.youat-about) .youat-header {
-  position: relative;
-  z-index: 5;
+
+.youat-about {
+  --about-width: 880px;
+  --about-display: clamp(26px, 3.4vw, 37px);
 }
-.youat-about-hero {
+
+/* Первый и последний экран. Декоративная картинка загружается через image_tag. */
+.youat-about-hero,
+.youat-about-cta {
   position: relative;
   isolation: isolate;
-  width: 100%;
-  max-width: var(--content-width);
-  min-height: 460px;
-  margin: 0 auto;
-  padding: 64px 0 72px;
   display: grid;
-  place-items: center;
+  justify-items: center;
+  align-content: center;
   text-align: center;
+  padding: 44px 0;
 }
-.youat-about-hero::before,
-.youat-about-cta::before {
-  content: "";
+
+.youat-about-hero {
+  min-height: 481px;
+  align-content: start;
+  padding-block: 84px 48px;
+}
+
+.youat-about-cta {
+  min-height: 476px;
+  align-content: start;
+  padding-block: 86px 48px;
+}
+
+.youat-about .youat-about-pattern {
   position: absolute;
-  z-index: -1;
-  inset: 0 auto 0 50%;
-  width: 100vw;
-  transform: translateX(-50%);
-  background: url("about/youat-pattern.svg") center / 1280px auto no-repeat;
+  z-index: 0;
+  top: 50%;
+  left: 50%;
+  width: min(1280px, 100vw);
+  max-width: none;
+  height: auto;
+  object-fit: contain;
+  object-position: center;
+  transform: translate(-50%, -50%);
   pointer-events: none;
 }
-.youat-about-hero-copy {
-  max-width: 880px;
-  min-width: 0;
+
+.youat-about-hero-copy,
+.youat-about-cta > :not(img) {
+  position: relative;
+  z-index: 1;
 }
+
 .youat-about-hero-title,
 .youat-about-section-title {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: var(--type-h1);
-  font-weight: var(--weight-display);
-  line-height: var(--line-h1);
+  margin: 0 auto;
+  max-width: var(--about-width);
   color: var(--text);
+  font: 700 var(--about-display)/1.18 var(--font-display);
   text-align: center;
-  overflow-wrap: anywhere;
 }
+
+.youat-about-keep {
+  white-space: nowrap;
+}
+
+.youat-about-title-line {
+  display: block;
+}
+
 .youat-about-highlight {
-  color: var(--accent);
+  display: inline-block;
+  padding: .03em .32em .10em;
+  border-radius: 3px;
+  margin-top: 11px;
+  background: var(--accent);
+  color: var(--on-accent);
 }
+
 .youat-about-hero-description {
   max-width: 590px;
-  margin: 24px auto 0;
+  margin: 34px auto 0;
+  text-wrap: balance;
+  font-size: 18px;
+  line-height: 1.35;
 }
+
 .youat-about-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 296px;
-  max-width: 100%;
+  width: min(340px, 100%);
   min-height: 54px;
-  margin-top: 32px;
   padding: 12px 20px;
-  border: 0;
+  margin-top: 36px;
   border-radius: 20px;
   background: var(--accent);
   color: var(--on-accent);
-  font: inherit;
-  text-align: center;
   text-decoration: none;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
 }
+
 .youat-about-button:hover {
   background: var(--accent-hover);
 }
-.youat-about-content {
-  position: relative;
-  isolation: isolate;
-  padding: 64px 0;
-}
-.youat-about-content::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 100vw;
-  transform: translateX(-50%);
-  background: var(--surface);
-  border-radius: 32px;
-}
+
 .youat-about-eyebrow {
-  margin: 0 0 12px;
+  margin: 0 auto 12px;
   color: var(--muted);
   text-align: center;
 }
-.youat-about-features,
-.youat-about-steps {
-  width: 100%;
-  max-width: var(--content-width);
-  margin: 0 auto;
+
+/* Серая секция занимает ширину экрана, карточки выровнены по сетке 880 px. */
+.youat-about-content {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  padding: 56px max(24px, calc((100vw - var(--about-width)) / 2));
+  border-radius: 48px 48px 0 0;
+  background: var(--surface);
 }
-.youat-about-features-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-  margin-top: 32px;
-}
-.youat-about-feature {
-  position: relative;
-  min-width: 0;
-  min-height: 320px;
-  padding: 28px;
-  overflow: hidden;
-  border-radius: 16px;
-}
-.youat-about-feature--dark {
-  background: var(--page-bg);
-  color: var(--text);
-}
-.youat-about-feature--light {
-  color-scheme: light;
-  background: var(--white);
-  color: var(--on-light);
-}
-.youat-about-feature-content {
-  position: relative;
-  z-index: 2;
-  max-width: 260px;
-}
-.youat-about-feature-title {
-  margin: 0;
-  font-size: var(--type-h3);
-  line-height: var(--line-h3);
-  color: inherit;
-}
-.youat-about-feature-description {
-  max-width: 245px;
-  margin: 16px 0 0;
-  color: inherit;
-}
-.youat-about-feature-image {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  z-index: 1;
-  width: 155px;
-  height: 125px;
-  object-fit: contain;
-  object-position: right bottom;
-  pointer-events: none;
-  user-select: none;
-}
-.youat-about-steps {
-  margin-top: 64px;
-}
+
+.youat-about-features-grid,
 .youat-about-steps-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
-  width: 100%;
-  max-width: 576px;
   margin: 32px auto 0;
 }
+
+.youat-about-feature {
+  position: relative;
+  isolation: isolate;
+  min-height: 260px;
+  overflow: hidden;
+  border-radius: 14px;
+  padding: 34px 36px;
+}
+
+.youat-about-feature--dark,
+.youat-about-step--dark {
+  color: var(--text);
+  background: var(--page-bg);
+}
+
+.youat-about-feature--light {
+  color: var(--on-light);
+  background: var(--text);
+}
+
+.youat-about-feature-content {
+  position: relative;
+  z-index: 1;
+}
+
+.youat-about-feature-title,
+.youat-about-step-title {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 600;
+  line-height: 1.2;
+  color: inherit;
+}
+
+.youat-about-feature-title {
+  font-size: 28px;
+}
+
+.youat-about-feature-description {
+  max-width: min(225px, 65%);
+  margin: 16px 0 0;
+  line-height: 1.35;
+}
+
+.youat-about-feature-image {
+  position: absolute;
+  z-index: 0;
+  right: 0;
+  bottom: 0;
+  width: 41%;
+  max-height: 65%;
+  object-fit: contain;
+  object-position: right bottom;
+  pointer-events: none;
+}
+
+.youat-about-steps {
+  margin-top: 64px;
+}
+
+.youat-about-steps-grid {
+  max-width: 578px;
+}
+
 .youat-about-step {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 24px;
-  min-width: 0;
+  gap: 16px;
   min-height: 286px;
-  padding: 24px;
-  border-radius: 16px;
-  overflow: hidden;
+  padding: 16px 20px 24px;
+  border-radius: 14px;
 }
-.youat-about-step--dark {
-  background: var(--page-bg);
-  color: var(--text);
-}
+
 .youat-about-step--accent {
   background: var(--accent);
   color: var(--on-accent);
 }
+
 .youat-about-step-number {
-  display: block;
-  width: 74px;
-  height: 80px;
-  max-width: 100%;
+  width: 84px;
+  height: 94px;
   object-fit: contain;
-  object-position: left top;
+  object-position: left center;
 }
-.youat-about-step-content {
-  width: 100%;
-}
+
 .youat-about-step-title {
-  margin: 0;
-  font-size: var(--type-h3);
-  line-height: var(--line-h3);
-  color: inherit;
+  font-size: 21px;
 }
+
 .youat-about-step-description {
   margin: 12px 0 0;
-  color: inherit;
+  line-height: 1.35;
 }
-.youat-about-step--dark .youat-about-step-description {
-  color: var(--muted);
-}
-.youat-about-cta {
-  position: relative;
-  isolation: isolate;
-  width: 100%;
-  max-width: var(--content-width);
-  margin: 0 auto;
-  padding: 96px 0 48px;
-  text-align: center;
-}
-.youat-about-cta-title {
-  max-width: 880px;
-  margin: 0 auto;
-}
+
 .youat-about-cta-button {
-  width: 268px;
+  width: min(223px, 100%);
+  min-height: 58px;
   margin-top: 32px;
 }
-.youat-page:has(.youat-about) .youat-footer {
-  margin-top: 64px;
-}
-@media (max-width: 900px) {
-  .youat-about-feature {
-    padding: 24px;
+
+@media (max-width: 720px) {
+  .youat-about {
+    --about-display: clamp(18px, 6vw, 26px);
   }
-  .youat-about-feature-image {
-    width: 140px;
-    height: 110px;
-  }
-  .youat-about-feature-content {
-    max-width: 100%;
-  }
-  .youat-about-feature-description {
-    max-width: 220px;
-  }
-}
-@media (max-width: 700px) {
+
   .youat-about-hero {
-    min-height: 0;
-    padding: 48px 0 56px;
+    min-height: 386px;
+    align-content: center;
+    padding: 44px 0 48px;
   }
-  .about-desktop-break {
+
+  .youat-about-hero-title,
+  .youat-about-section-title {
+    text-wrap: balance;
+  }
+
+  .youat-about-hero-copy {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .youat-about-title-line > span,
+  .youat-about-cta-title > span {
+    display: block;
+  }
+
+  .youat-about-hero-title,
+  .youat-about-cta-title {
+    font-size: clamp(17px, 5.8vw, 26px);
+    line-height: 1.18;
+  }
+
+  .youat-about-highlight {
+    white-space: nowrap;
+    margin-top: 3px;
+    padding: 0 .12em .04em;
+    border-radius: 3px;
+  }
+
+  .youat-about-hero-description {
+    max-width: 36ch;
+    margin-top: 22px;
+    padding-inline: 8px;
+    font-size: 16px;
+  }
+
+  .youat-about-hero .youat-about-button {
+    width: min(296px, 100%);
+    margin-top: 36px;
+  }
+
+  /* В мобильном макете за заголовками однотонный фон. */
+  .youat-about .youat-about-pattern {
     display: none;
   }
+
   .youat-about-content {
-    padding: 48px 0;
+    padding: 28px 16px 48px;
+    border-radius: 24px 24px 0 0;
   }
-  .youat-about-content::before {
-    border-radius: 24px;
-  }
-  .youat-about-features-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
-    margin-top: 28px;
-  }
-  .youat-about-feature {
-    min-height: 320px;
-    padding: 24px;
-  }
-  .youat-about-feature-description {
-    max-width: 250px;
-  }
-  .youat-about-feature-image {
-    width: 150px;
-    height: 110px;
-  }
-  .youat-about-steps {
-    margin-top: 48px;
-  }
+
+  .youat-about-features-grid,
   .youat-about-steps-grid {
-    gap: 16px;
-    margin-top: 28px;
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 480px;
+    margin-top: 22px;
   }
+
+  .youat-about-features-grid {
+    gap: 12px;
+    grid-template-areas: 'catalog' 'experience' 'notification' 'checklist';
+  }
+
+  .youat-about-feature--internships { grid-area: catalog; }
+  .youat-about-feature--experience { grid-area: experience; }
+  .youat-about-feature--notifications { grid-area: notification; }
+  .youat-about-feature--checklists { grid-area: checklist; }
+
+  .youat-about-feature {
+    min-height: 260px;
+    padding: 32px clamp(20px, 8vw, 36px);
+  }
+
+  .youat-about-feature-description {
+    max-width: 68%;
+  }
+
+  .youat-about-feature-image {
+    width: 37%;
+    max-height: 55%;
+  }
+
+  .youat-about-steps {
+    margin-top: 44px;
+  }
+
+  .youat-about-steps-grid {
+    gap: 24px;
+  }
+
   .youat-about-step {
-    padding: 20px;
+    min-height: 220px;
+    padding: 14px 20px 20px;
   }
+
+
+
   .youat-about-cta {
-    padding: 64px 0 24px;
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    min-height: 320px;
+    padding: 24px 16px 48px;
+    align-content: center;
+    background: var(--surface);
   }
+
   .youat-page:has(.youat-about) .youat-footer {
-    margin-top: 48px;
+    position: relative;
+    isolation: isolate;
+    margin-top: 0;
+    padding-top: 32px;
+  }
+
+  .youat-page:has(.youat-about) .youat-footer::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 auto 0 50%;
+    width: 100vw;
+    transform: translateX(-50%);
+    border-radius: 40px 40px 0 0;
+    background: var(--page-bg);
+    box-shadow: 0 -40px 0 var(--surface);
+    pointer-events: none;
+  }
+
+  .youat-about-cta-button {
+    min-height: 54px;
+    width: min(268px, 100%);
+    border-radius: 20px;
+    background: var(--accent);
+    color: var(--on-accent);
   }
 }
-@media (max-width: 620px) {
-  .youat-about-steps-grid {
-    grid-template-columns: minmax(0, 1fr);
-    max-width: 428px;
-  }
-  .youat-about-step {
-    min-height: 260px;
-  }
+
+@media (max-width: 360px) {
+  .youat-about-feature-title { font-size: 24px; }
+  .youat-about-feature { padding: 24px 20px; }
+  .youat-about-feature-description { max-width: 67%; }
 }

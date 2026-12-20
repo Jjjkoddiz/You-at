@@ -5,6 +5,10 @@ class SubscriptionsController < ApplicationController
 
     
     if @subscription.persisted? || @subscription.save
+      if current_user&.admin? && params[:refresh_subscription_list] == "1"
+        @subscriptions = Subscription.order(created_at: :desc, id: :desc)
+      end
+
       respond_to do |format|
         format.turbo_stream { render :show } 
       end

@@ -30,10 +30,14 @@
           <%= render "application/menubar" %>
         <% end %>
 
-        <% flash.each do |type, message| %>
+        <% if flash[:alert].present? %>
+          <p class="youat-form-alert" role="alert" data-turbo-temporary><%= flash[:alert] %></p>
+        <% end %>
+
+        <% if flash[:invite_sent].present? %>
           <div
             data-controller="flash"
-            data-flash-message-value="<%= message %>"
+            data-flash-message-value="<%= flash[:invite_sent] %>"
             data-turbo-temporary
             hidden>
           </div>

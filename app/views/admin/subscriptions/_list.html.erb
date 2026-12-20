@@ -1,0 +1,19 @@
+<section class="youat-admin-subs" id="subscriptions" aria-labelledby="subscriptions-title">
+  <h2 id="subscriptions-title">Подписки на новости о запуске</h2>
+  <% if subscriptions.any? %>
+    <table>
+      <caption>Всего подписок — <%= subscriptions.size %></caption>
+      <thead><tr><th scope="col">Почта</th><th scope="col">Дата подписки</th></tr></thead>
+      <tbody>
+        <% subscriptions.each do |subscription| %>
+          <tr>
+            <td><%= subscription.email %></td>
+            <td><time datetime="<%= subscription.created_at.iso8601 %>"><%= subscription.created_at.in_time_zone.strftime("%d.%m.%Y") %></time></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% else %>
+    <p>Пока никто не подписался.</p>
+  <% end %>
+</section>

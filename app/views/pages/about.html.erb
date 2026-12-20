@@ -2,17 +2,15 @@
   
   <section class="youat-about-hero" aria-labelledby="about-title">
 
+    <%= image_tag "about/about-hero-pattern.webp", class: "youat-about-pattern", alt: "", width: 2560, height: 962 %>
     <div class="youat-about-hero-copy">
       <h1 class="youat-about-hero-title" id="about-title">
-        YOU AT — твой путь к первой
-        <br class="about-desktop-break">
+        <span class="youat-about-title-line"><span>YOU AT — твой</span> <span>путь к первой</span></span>
         <span class="youat-about-highlight">дизайн-стажировке</span>
       </h1>
 
       <p class="youat-about-hero-description">
-        Найти стажировку — это только начало. YOU AT помогает
-        понять, чего ждать от отбора и как к нему подготовиться,
-        на основе опыта кандидатов, которые уже прошли его
+        Узнай, как проходил отбор у других кандидатов, что показать в портфолио и чего ждать на интервью
       </p>
 
       <%= link_to "Найти стажировку",
@@ -20,234 +18,221 @@
           class: "youat-about-button" %>
     </div>
 
-</section>
+  </section>
   
   <div class="youat-about-content">
-  <section class="youat-about-features"
-           aria-labelledby="features-title">
+    <section class="youat-about-features"
+             aria-labelledby="features-title">
 
-    <p class="youat-about-eyebrow">
-      Что внутри?
-    </p>
+      <p class="youat-about-eyebrow">
+        Что внутри?
+      </p>
 
-    <h2 class="youat-about-section-title" id="features-title">
-      Всё для уверенного старта
-    </h2>
+      <h2 class="youat-about-section-title" id="features-title">
+        Всё для уверенного старта
+      </h2>
 
-    <div class="youat-about-features-grid">
+      <div class="youat-about-features-grid">
 
-      
-      <article class="youat-about-feature youat-about-feature--dark
-                      youat-about-feature--internships">
+        <article class="youat-about-feature youat-about-feature--dark
+                        youat-about-feature--internships">
 
-        <div class="youat-about-feature-content">
-          <h3 class="youat-about-feature-title">
-            Все стажировки<br>
-            в одном месте
-          </h3>
+          <div class="youat-about-feature-content">
+            <h3 class="youat-about-feature-title">
+              Все стажировки<br>
+              в одном месте
+            </h3>
 
-          <p class="youat-about-feature-description">
-            Актуальные наборы, требования,
-            ссылки на подачу заявки
-          </p>
-        </div>
+            <p class="youat-about-feature-description">
+              Актуальные наборы, требования,
+              ссылки на подачу заявки
+            </p>
+          </div>
 
-        <%= image_tag "about/feature-internships.webp",
-            class: "youat-about-feature-image",
-            alt: "",
-            loading: "lazy" %>
-      </article>
+          <%= image_tag "about/feature-internships.webp",
+              class: "youat-about-feature-image",
+              alt: "",
+              loading: "lazy" %>
+        </article>
 
+        <article class="youat-about-feature youat-about-feature--light
+                        youat-about-feature--experience">
 
-      <article class="youat-about-feature youat-about-feature--light
-                      youat-about-feature--experience">
+          <div class="youat-about-feature-content">
+            <h3 class="youat-about-feature-title">
+              Успешный опыт<br>
+              кандидатов
+            </h3>
 
-        <div class="youat-about-feature-content">
-          <h3 class="youat-about-feature-title">
-            Успешный опыт<br>
-            кандидатов
-          </h3>
+            <p class="youat-about-feature-description">
+              Вопросы с собеседований
+              и реальные истории отбора
+              на стажировку
+            </p>
+          </div>
 
-          <p class="youat-about-feature-description">
-            Вопросы с собеседований
-            и реальные истории отбора
-            на стажировку
-          </p>
-        </div>
+          <%= image_tag "about/feature-experience.webp",
+              class: "youat-about-feature-image",
+              alt: "",
+              loading: "lazy" %>
+        </article>
 
-        <%= image_tag "about/feature-experience.webp",
-            class: "youat-about-feature-image",
-            alt: "",
-            loading: "lazy" %>
-      </article>
+        <article class="youat-about-feature youat-about-feature--light
+                        youat-about-feature--checklists">
 
+          <div class="youat-about-feature-content">
+            <h3 class="youat-about-feature-title">
+              Чек-листы<br>
+              для подготовки
+            </h3>
 
-      <article class="youat-about-feature youat-about-feature--light
-                      youat-about-feature--checklists">
+            <p class="youat-about-feature-description">
+              Что собрать в портфолио,
+              что исправить в резюме,
+              как отвечать на собесе
+            </p>
+          </div>
 
-        <div class="youat-about-feature-content">
-          <h3 class="youat-about-feature-title">
-            Чек-листы<br>
-            для подготовки
-          </h3>
+          <%= image_tag "about/feature-checklists.webp",
+              class: "youat-about-feature-image",
+              alt: "",
+              loading: "lazy" %>
+        </article>
 
-          <p class="youat-about-feature-description">
-            Что собрать в портфолио,
-            что исправить в резюме,
-            как отвечать на собесе
-          </p>
-        </div>
+        <article class="youat-about-feature youat-about-feature--dark
+                        youat-about-feature--notifications">
 
-        <%= image_tag "about/feature-checklists.webp",
-            class: "youat-about-feature-image",
-            alt: "",
-            loading: "lazy" %>
-      </article>
+          <div class="youat-about-feature-content">
+            <h3 class="youat-about-feature-title">
+              Подписка<br>
+              на фильтры
+            </h3>
 
+            <p class="youat-about-feature-description">
+              Уведомления только
+              о тех стажировках,
+              которые тебе подходят
+            </p>
+          </div>
 
-      <article class="youat-about-feature youat-about-feature--dark
-                      youat-about-feature--notifications">
+          <%= image_tag "about/feature-notifications.webp",
+              class: "youat-about-feature-image",
+              alt: "",
+              loading: "lazy" %>
+        </article>
 
-        <div class="youat-about-feature-content">
-          <h3 class="youat-about-feature-title">
-            Подписка<br>
-            на фильтры
-          </h3>
+      </div>
+    </section>
 
-          <p class="youat-about-feature-description">
-            Уведомления только
-            о тех стажировках,
-            которые тебе подходят
-          </p>
-        </div>
+    <section class="youat-about-steps"
+             aria-labelledby="steps-title">
 
-        <%= image_tag "about/feature-notifications.webp",
-            class: "youat-about-feature-image",
-            alt: "",
-            loading: "lazy" %>
-      </article>
+      <p class="youat-about-eyebrow">
+        Как это работает?
+      </p>
 
-    </div>
-  </section>
+      <h2 class="youat-about-section-title" id="steps-title">
+        От поиска до подачи заявки
+      </h2>
 
+      <div class="youat-about-steps-grid">
 
-  <section class="youat-about-steps"
-           aria-labelledby="steps-title">
+        <article class="youat-about-step youat-about-step--dark">
 
-    <p class="youat-about-eyebrow">
-      Как это работает?
-    </p>
+          <%= image_tag "about/step-1.webp",
+              class: "youat-about-step-number",
+              alt: "Шаг 1",
+              loading: "lazy" %>
 
-    <h2 class="youat-about-section-title" id="steps-title">
-      От поиска до подачи заявки
-    </h2>
+          <div class="youat-about-step-content">
+            <h3 class="youat-about-step-title">
+              Настрой фильтры
+            </h3>
 
-    <div class="youat-about-steps-grid">
+            <p class="youat-about-step-description">
+              Выбери нужное. Получай
+              только релевантные
+              стажировки
+            </p>
+          </div>
+        </article>
 
+        <article class="youat-about-step youat-about-step--accent">
 
-      <article class="youat-about-step youat-about-step--dark">
+          <%= image_tag "about/step-2.webp",
+              class: "youat-about-step-number",
+              alt: "Шаг 2",
+              loading: "lazy" %>
 
-        <%= image_tag "about/step-1.webp",
-            class: "youat-about-step-number",
-            alt: "",
-            loading: "lazy" %>
+          <div class="youat-about-step-content">
+            <h3 class="youat-about-step-title">
+              Изучи опыт
+            </h3>
 
-        <div class="youat-about-step-content">
-          <h3 class="youat-about-step-title">
-            Настрой фильтры
-          </h3>
+            <p class="youat-about-step-description">
+              Посмотри, как проходили
+              отбор другие. Узнай,
+              к чему готовиться
+            </p>
+          </div>
+        </article>
 
-          <p class="youat-about-step-description">
-            Выбери нужное. Получай
-            только релевантные
-            стажировки
-          </p>
-        </div>
-      </article>
+        <article class="youat-about-step youat-about-step--accent">
 
+          <%= image_tag "about/step-3.webp",
+              class: "youat-about-step-number",
+              alt: "Шаг 3",
+              loading: "lazy" %>
 
+          <div class="youat-about-step-content">
+            <h3 class="youat-about-step-title">
+              Подготовься
+            </h3>
 
-      <article class="youat-about-step youat-about-step--accent">
+            <p class="youat-about-step-description">
+              Используй чек-листы
+              и рекомендации,
+              отточи ответы
+            </p>
+          </div>
+        </article>
 
-        <%= image_tag "about/step-2.webp",
-            class: "youat-about-step-number",
-            alt: "",
-            loading: "lazy" %>
+        <article class="youat-about-step youat-about-step--dark">
 
-        <div class="youat-about-step-content">
-          <h3 class="youat-about-step-title">
-            Изучи опыт
-          </h3>
+          <%= image_tag "about/step-4.webp",
+              class: "youat-about-step-number",
+              alt: "Шаг 4",
+              loading: "lazy" %>
 
-          <p class="youat-about-step-description">
-            Посмотри, как проходили
-            отбор другие. Узнай,
-            к чему готовиться
-          </p>
-        </div>
-      </article>
+          <div class="youat-about-step-content">
+            <h3 class="youat-about-step-title">
+              Отправь заявку
+            </h3>
 
+            <p class="youat-about-step-description">
+              Ты знаешь требования
+              и свои сильные стороны.
+              Осталось действовать
+            </p>
+          </div>
+        </article>
 
-      <article class="youat-about-step youat-about-step--accent">
-
-        <%= image_tag "about/step-3.webp",
-            class: "youat-about-step-number",
-            alt: "",
-            loading: "lazy" %>
-
-        <div class="youat-about-step-content">
-          <h3 class="youat-about-step-title">
-            Подготовься
-          </h3>
-
-          <p class="youat-about-step-description">
-            Используй чек-листы
-            и рекомендации,
-            отточи ответы
-          </p>
-        </div>
-      </article>
-
-
-
-      <article class="youat-about-step youat-about-step--dark">
-
-        <%= image_tag "about/step-4.webp",
-            class: "youat-about-step-number",
-            alt: "",
-            loading: "lazy" %>
-
-        <div class="youat-about-step-content">
-          <h3 class="youat-about-step-title">
-            Отправь заявку
-          </h3>
-
-          <p class="youat-about-step-description">
-            Ты знаешь требования
-            и свои сильные стороны.
-            Осталось действовать
-          </p>
-        </div>
-      </article>
-
-    </div>
-  </section>
-
+      </div>
+    </section>
 
   </div>
 
   <section class="youat-about-cta"
            aria-labelledby="about-cta-title">
 
+    <%= image_tag "about/about-cta-pattern.webp", class: "youat-about-pattern", alt: "", width: 2560, height: 952 %>
     <p class="youat-about-eyebrow">
       Узнай, на что обращают внимание
     </p>
 
     <h2 class="youat-about-section-title youat-about-cta-title"
         id="about-cta-title">
-      Начни готовиться к своей
-      <br class="about-desktop-break">
-      первой дизайн-стажировке с YOU AT
+      <span>Начни готовиться</span> <span>к своей первой</span> <span>дизайн-стажировке</span>
     </h2>
 
     <%= link_to "Присоединиться",

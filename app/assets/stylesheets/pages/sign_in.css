@@ -23,6 +23,7 @@
   background: var(--surface);
   border-radius: 20px;
   color: var(--text);
+  container-type: inline-size;
 }
 
 /* ЗАГОЛОВОК */
@@ -30,11 +31,13 @@
 .youat-login-title {
   margin: 0 0 28px;
   font-family: var(--font-display);
-  font-size: var(--type-h1);
+  font-size: clamp(18px, 8.15cqi, 37px);
   font-weight: var(--weight-display);
   line-height: var(--line-h1);
   text-align: center;
-  overflow-wrap: anywhere;
+  overflow-wrap: normal;
+  word-break: normal;
+  text-wrap: balance;
 }
 
 /* ФОРМА */
@@ -62,7 +65,7 @@
   width: 100%;
   height: 58px;
   padding: 0 18px;
-  border: 1px solid var(--border);
+  border: 0;
   border-radius: 12px;
   background: var(--page-bg);
   color: var(--text);
@@ -70,9 +73,7 @@
   font-size: var(--type-base);
   font-weight: var(--weight-body);
   outline: none;
-  transition:
-    border-color 0.2s ease,
-    background-color 0.2s ease;
+  transition: background-color 0.2s ease;
 }
 
 .youat-login-field input::placeholder {
@@ -80,10 +81,6 @@
   opacity: 1;
 }
 
-.youat-login-field input:focus {
-  border-color: var(--accent);
-  background: var(--field-bg);
-}
 
 /* ЗАПОМНИТЬ МЕНЯ */
 
@@ -96,14 +93,6 @@
   font-family: var(--font-body);
   font-size: var(--type-base);
   color: var(--text);
-}
-
-.youat-login-remember input {
-  width: 18px;
-  height: 18px;
-  margin: 0;
-  accent-color: var(--accent);
-  cursor: pointer;
 }
 
 /* КНОПКА */
@@ -136,7 +125,7 @@
 }
 
 .youat-login-submit:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px dashed var(--text);
   outline-offset: 3px;
 }
 
@@ -172,9 +161,6 @@
     border-radius: 16px;
   }
 
-  .youat-login-title {
-    font-size: var(--type-h1);
-  }
 }
 
 @media (max-width: 360px) {
@@ -182,7 +168,4 @@
     padding: 28px 18px;
   }
 
-  .youat-login-title {
-    font-size: var(--type-h1);
-  }
 }

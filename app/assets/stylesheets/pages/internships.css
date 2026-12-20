@@ -89,13 +89,15 @@
   opacity: 1;
 }
 
-.internships-search-input:focus-visible {
-  outline: none;
+/* Каретка показывает место ввода без рамки вокруг поиска. */
+.youat-page .internships-page :is(.internships-search-input, .internships-filter-search):focus {
+  outline: 0;
+  box-shadow: none;
+  background: transparent;
+  caret-color: var(--accent);
 }
 
-.internships-search:focus-within .internships-search-submit {
-  box-shadow: 0 0 0 3px var(--border);
-}
+
 
 /* ===== Подсказки под поиском ===== */
 
@@ -220,8 +222,8 @@
 }
 
 .internships-filter.has-selection .internships-filter-pill {
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--surface);
+  color: var(--text);
 }
 
 .internships-filter-extra {
@@ -325,37 +327,8 @@
   cursor: pointer;
 }
 
-.internships-filter-option input[type="checkbox"] {
-  appearance: none;
-  display: grid;
-  place-items: center;
-  flex: 0 0 19px;
-  width: 19px;
-  height: 19px;
-  margin: 0;
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  background: var(--field-bg);
-  cursor: pointer;
-}
-
-.internships-filter-option input[type="checkbox"]:checked {
-  border-color: var(--accent);
-  background: var(--accent);
-}
-
-.internships-filter-option input[type="checkbox"]:checked::after {
-  content: "";
-  width: 11px;
-  height: 7px;
-  border-left: 2px solid var(--on-accent);
-  border-bottom: 2px solid var(--on-accent);
-  transform: translateY(-1px) rotate(-45deg);
-}
-
-.internships-filter-option input[type="checkbox"]:focus-visible,
 .internships-page button:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px dashed var(--text);
   outline-offset: 2px;
 }
 
@@ -394,13 +367,13 @@
 }
 
 .internships-filter-apply {
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--text);
+  color: var(--on-light);
 }
 
 .internships-filter-apply:hover {
-  background: var(--accent-hover);
-  color: var(--on-accent);
+  background: var(--white);
+  color: var(--on-light);
 }
 
 /* ===== Подписка на поиск ===== */
@@ -450,7 +423,8 @@
 
 .internships-results-count {
   color: var(--muted);
-  font-size: var(--type-description);
+  font-size: var(--type-base);
+  white-space: nowrap;
 }
 
 .internships-cards {
@@ -803,8 +777,16 @@
     min-height: 54px;
     border: 0;
     border-radius: 18px;
-    background: var(--accent);
-    color: var(--on-accent);
+    background: var(--surface);
+    color: var(--text);
+  }
+
+  .internships-mobile-show-button:hover {
+    background: var(--surface-hover);
+  }
+
+  .internships-mobile-show-button:active {
+    background: #444;
   }
 
   .internships-results-heading {
@@ -841,7 +823,7 @@
 }
 
 .internships-favorite:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px dashed var(--text);
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -896,13 +878,61 @@
 
 .internships-filter.has-selection .internships-chevron,
 .internships-filter.has-selection .internships-filter-clear {
-  color: var(--on-accent);
+  color: var(--muted);
 }
 .internships-suggestion.is-selected svg {
   color: inherit;
 }
 .internships-empty button:hover,
-.internships-save-confirm:hover,
-.internships-mobile-show-button:hover {
+.internships-save-confirm:hover {
   background: var(--accent-hover);
+}
+
+/* Подсказка может перейти на две строки; введённый запрос — обычное поле. */
+.internships-search-entry {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+}
+.internships-search-prompt {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+  font: 700 clamp(24px, 3.1vw, 37px)/1.2 var(--font-display);
+  color: var(--text);
+}
+.internships-search-input:not(:placeholder-shown) + .internships-search-prompt,
+.internships-search-input:focus + .internships-search-prompt {
+  display: none;
+}
+.internships-search-clear,
+.internships-option-clear {
+  flex: none;
+  min-width: 32px;
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  color: var(--text);
+  background: transparent;
+}
+.internships-page :is(.internships-search-clear, .internships-option-clear) {
+  font-size: 24px;
+}
+.internships-search-find {
+  flex: none;
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.internships-filter-pill:focus-within {
+  overflow: visible;
+}
+@media (max-width: 760px) {
+  .internships-search { min-height: 84px; height: auto; gap: 8px; }
+  .internships-search-prompt { font-size: clamp(16px, 4.5vw, 26px); }
+  .internships-search-find { padding: 10px 12px; }
 }

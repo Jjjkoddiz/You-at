@@ -5,10 +5,12 @@
   --surface: #515151;
   --surface-hover: #626262;
   --field-bg: #2e2e2e;
+  --field-focus: #202020;
   --text: #fafafa;
   --muted: #c6c6c6;
   --accent: #befa36;
-  --accent-hover: #d0ff66;
+  --accent-hover: #b0e932;
+  --accent-pressed: #9dd027;
   --on-accent: #2e2e2e;
   --white: #ffffff;
   --on-light: #2e2e2e;
@@ -115,9 +117,56 @@ a {
 .youat-page img {
   max-width: 100%;
 }
-.youat-page :is(a, button, input, textarea, select, summary):focus-visible {
-  outline: 2px solid var(--accent);
+.youat-page :is(a, button, summary, input[type="submit"], input[type="checkbox"], input[type="radio"]):focus-visible {
+  outline: 2px dashed var(--text);
   outline-offset: 4px;
+}
+
+/* Общие поля, в том числе в стандартных формах Devise и админки. */
+.youat-page :where(input:not([type]), input[type="text"], input[type="email"],
+  input[type="search"], input[type="password"], input[type="tel"], input[type="url"],
+  input[type="number"], input[type="date"], textarea, select) {
+  border: 0;
+  box-shadow: none;
+  color: var(--text);
+  background-color: var(--surface);
+}
+
+.youat-page :is(input:not([type]), input[type="text"], input[type="email"],
+  input[type="search"], input[type="password"], input[type="tel"], input[type="url"],
+  input[type="number"], input[type="date"], textarea, select):focus {
+  outline: 0;
+  border: 0;
+  box-shadow: none;
+  background-color: var(--field-focus);
+  caret-color: currentColor;
+}
+
+/* Chromium закрашивает сохранённые данные поверх обычного background. */
+@media (forced-colors: none) {
+  .youat-page input:is(:autofill, :-webkit-autofill):is(:enabled, :read-only) {
+    --autofill-paint: var(--autofill-bg, var(--field-bg));
+    box-shadow: inset 0 0 0 1000px var(--autofill-paint);
+    -webkit-text-fill-color: var(--autofill-text, var(--text));
+    caret-color: var(--autofill-text, var(--text));
+  }
+
+  .youat-page input:is(:autofill, :-webkit-autofill):focus {
+    --autofill-paint: var(--field-focus);
+    box-shadow: inset 0 0 0 1000px var(--autofill-paint);
+  }
+
+  .youat-page :is(input, textarea)::selection {
+    color: #fafafa;
+    background: #626262;
+  }
+}
+
+@media (forced-colors: active) {
+  .youat-page :is(input, textarea, select):focus-visible {
+    outline: 2px solid Highlight !important;
+    outline-offset: 2px;
+  }
 }
 
 /* Шапка и меню. */
@@ -177,6 +226,15 @@ a {
   background: var(--accent-hover);
 }
 
+.youat-form-alert {
+  max-width: var(--content-width);
+  margin: 16px auto;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--error-bg);
+  color: var(--error-text);
+}
+
 /* Футер. */
 .youat-footer {
   width: 100%;
@@ -199,7 +257,7 @@ a {
   color: var(--text);
 }
 .youat-footer-contact {
-  max-width: 650px;
+  max-width: 470px;
 }
 .youat-footer-contact a {
   color: inherit;
@@ -229,7 +287,7 @@ a {
 /* Существующее окно согласия на подписку. */
 .consent-dialog {
   padding: 0;
-  border: 1px solid var(--border);
+  border: 0;
   border-radius: 16px;
   box-shadow: 0 10px 40px #0005;
   max-width: 580px;
@@ -260,14 +318,39 @@ a {
   margin-bottom: 16px;
   cursor: pointer;
 }
-.consent-label input[type="checkbox"] {
-  width: 20px;
-  height: 20px;
+.youat-page input[type="checkbox"] {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 19px;
+  height: 19px;
   margin: 0;
-  flex-shrink: 0;
+  border: 1.5px solid var(--text);
+  border-radius: 4px;
+  background: transparent;
   cursor: pointer;
-  accent-color: var(--accent);
 }
+
+.youat-page input[type="checkbox"]:checked {
+  border-color: #aaa;
+  background: #999;
+}
+
+.youat-page input[type="checkbox"]:checked::after {
+  content: "";
+  width: 11px;
+  height: 7px;
+  border-left: 2px solid var(--text);
+  border-bottom: 2px solid var(--text);
+  transform: translateY(-1px) rotate(-45deg);
+}
+
+@media (forced-colors: active) {
+  .youat-page input[type="checkbox"] { appearance: auto; }
+  .youat-page input[type="checkbox"]:checked::after { content: none; }
+}
+
 .consent-label u,
 .consent-label a {
   color: inherit;
@@ -335,6 +418,9 @@ a {
   .youat-footer {
     margin-top: 42px;
   }
+  .youat-footer-contact {
+    max-width: 322px;
+  }
   .youat-footer-bottom {
     align-items: flex-start;
     flex-direction: column;
@@ -365,3 +451,38 @@ a {
     animation-duration: 0.01ms !important;
   }
 }
+
+/* Состояния основных действий YOU AT. */
+.youat-page :is(
+  .youat-about-button,
+  .youat-hero-button,
+  .youat-subscribe-form button,
+  .youat-subscribe-form input[type="submit"],
+  .consent-save-btn,
+  .youat-nav a.is-active,
+  .youat-profile-edit-button,
+  .youat-profile-empty-link,
+  .youat-invite-submit,
+  .youat-login-submit,
+  .youat-detail-heart,
+  .youat-detail-btn--lime,
+  .youat-detail-tab.is-active,
+  .youat-discussion__button,
+  .youat-discussion__filter.is-active,
+  .internships-search-submit,
+  .internships-search-find,
+  .internships-subscribe-button,
+  .internships-empty button,
+  .internships-save-confirm,
+  .internships-suggestion.is-selected
+):not(:disabled):is(:hover, :active) {
+  background-color: var(--button-interaction, var(--accent-hover));
+  color: var(--on-accent);
+}
+
+.youat-page :is(button, a, input[type="submit"]):active {
+  --button-interaction: var(--accent-pressed);
+}
+
+.youat-discussion__kind:hover input:checked + span { background-color: var(--accent-hover); }
+.youat-discussion__kind:active input:checked + span { background-color: var(--accent-pressed); }

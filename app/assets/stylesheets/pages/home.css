@@ -127,6 +127,9 @@
   gap: 12px;
 }
 .youat-subscribe-form input[type="email"] {
+  --field-focus: #e8e8e8;
+  --autofill-bg: var(--white);
+  --autofill-text: var(--on-light);
   color-scheme: light;
   display: block;
   width: 100%;
@@ -270,3 +273,18 @@
     height: 58px;
   }
 }
+
+.youat-admin-subs {
+  max-width: var(--content-width);
+  margin: 16px auto 0;
+  padding: clamp(16px, 4vw, 32px);
+  background: var(--surface);
+  border-radius: 16px;
+}
+.youat-admin-subs h2 { margin: 0; }
+.youat-admin-subs table { width: 100%; border-collapse: collapse; }
+.youat-admin-subs caption { text-align: left; margin: 8px 0 16px; color: var(--muted); }
+.youat-admin-subs :is(th, td) { text-align: left; vertical-align: top; padding: 10px 0; }
+.youat-admin-subs td { border-top: 1px solid var(--border); }
+.youat-admin-subs :is(th, td):first-child { padding-right: 16px; overflow-wrap: anywhere; }
+.youat-admin-subs time { white-space: nowrap; }

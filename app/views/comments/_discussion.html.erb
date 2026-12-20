@@ -1,6 +1,7 @@
 <section class="youat-discussion"
          id="discussion"
-         data-controller="discussion">
+         data-controller="discussion"
+         data-action="turbo:before-cache@document->discussion#beforeCache">
 
   <div class="youat-discussion__heading">
     <h2>Обсуждение отбора</h2>
@@ -41,6 +42,7 @@
             class="youat-discussion__button"
             data-action="discussion#openForm"
             data-discussion-target="openButton"
+            aria-haspopup="dialog"
             aria-controls="discussion-composer"
             aria-expanded="<%= @discussion_form.errors.any? %>">
       Написать
@@ -48,14 +50,12 @@
 
   </div>
 
-  <%= tag.div(
-        id: "discussion-composer",
-        class: "youat-discussion__composer",
-        hidden: @discussion_form.errors.empty?,
-        data: { discussion_target: "composer" }
-      ) do %>
-
-    <h3>Новая публикация</h3>
+  <dialog id="discussion-composer" class="youat-discussion__composer"
+          aria-labelledby="discussion-composer-title"
+          data-discussion-target="composer"
+          data-action="close->discussion#onClose cancel->discussion#onCancel">
+    <h3 id="discussion-composer-title">Новая публикация</h3>
+    <p class="youat-discussion__composer-description">Поделитесь опытом прохождения отбора или задайте вопрос.</p>
 
     <%= form_with(
           model: @discussion_form,
@@ -172,7 +172,7 @@
 
     <% end %>
 
-  <% end %>
+  </dialog>
 
   <div class="youat-discussion__list">
 

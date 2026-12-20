@@ -31,7 +31,7 @@ class InvitesController < ApplicationController
                 .send_link.deliver_now
 
     redirect_to profile_path,
-                notice: "Приглашение отправлено.",
+                flash: { invite_sent: "Приглашение отправлено." },
                 status: :see_other
 
   rescue ActiveRecord::RecordInvalid => error

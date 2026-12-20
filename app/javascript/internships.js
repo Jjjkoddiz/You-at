@@ -169,6 +169,9 @@
     }
 
     function refreshResults(updateUrl = true) {
+      const hasText = searchInput.value.length > 0;
+      root.querySelector("[data-clear-query]").hidden = !hasText;
+      root.querySelector("[data-find-query]").hidden = !searchInput.value.trim();
       let visible = 0;
       jobs.forEach((job) => {
         const show = jobMatches(job);
@@ -227,6 +230,7 @@
         .setAttribute("aria-expanded", "true");
       const search = filter.querySelector("[data-filter-search]");
       search.value = "";
+      filter.querySelector("[data-clear-option-query]").hidden = true;
       filter.querySelectorAll("[data-filter-option]").forEach((el) => {
         el.hidden = false;
       });
@@ -283,9 +287,16 @@
           refreshBadges();
         });
       });
+      filter.querySelector("[data-clear-option-query]").addEventListener("click", () => {
+        const input = filter.querySelector("[data-filter-search]");
+        input.value = "";
+        input.dispatchEvent(new Event("input"));
+        input.focus();
+      });
       filter
         .querySelector("[data-filter-search]")
         .addEventListener("input", (event) => {
+          filter.querySelector("[data-clear-option-query]").hidden = !event.target.value;
           const q = normalize(event.target.value);
           let count = 0;
           filter.querySelectorAll("[data-filter-option]").forEach((option) => {
@@ -349,6 +360,11 @@
         closeFilter(false);
         refreshResults();
       });
+    root.querySelector("[data-clear-query]").addEventListener("click", () => {
+      searchInput.value = "";
+      refreshResults();
+      searchInput.focus();
+    });
     searchInput.addEventListener("input", () => refreshResults(false));
     searchInput.addEventListener("change", writeUrl);
 

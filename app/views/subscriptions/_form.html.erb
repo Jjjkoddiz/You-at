@@ -1,6 +1,10 @@
 <div id="new_subscription">
   <%= form_with(model: Subscription.new, class: "youat-subscribe-form", id: "subscription-form") do |form| %>
     
+    <% if local_assigns[:admin_subscription_list] %>
+      <%= hidden_field_tag :refresh_subscription_list, "1" %>
+    <% end %>
+
     <%= form.label :email, "Ваш email", class: "visually-hidden" %>
     
     <%= form.email_field :email, 

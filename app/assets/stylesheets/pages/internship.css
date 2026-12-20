@@ -1,6 +1,8 @@
 /* YOU AT — internship. */
 .youat-detail {
   --detail-width: 880px;
+  --card-paper: #fcfcfc;
+  --card-ink: #2d2d2d;
   width: 100%;
   color: var(--text);
 }
@@ -23,7 +25,7 @@
 .youat-detail button:focus-visible,
 .youat-detail a:focus-visible,
 .youat-detail summary:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px dashed var(--text);
   outline-offset: 3px;
 }
 
@@ -132,7 +134,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px;
+  gap: 8px;
   margin-top: 24px;
 }
 
@@ -150,24 +152,21 @@
   line-height: var(--line-base);
   text-align: center;
   text-decoration: none;
-  transition:
-    filter 0.2s ease,
-    transform 0.2s ease;
-}
-
-.youat-detail-btn:hover {
-  filter: brightness(0.95);
-  transform: translateY(-1px);
+  transition: background-color 0.2s ease;
 }
 
 .youat-detail-btn--dark {
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.youat-detail-btn--dark:hover {
+  background: var(--surface-hover);
 }
 
 .youat-detail-btn--lime {
-  background: var(--surface);
-  color: var(--text);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .youat-detail-lead {
@@ -292,17 +291,17 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 4px;
+  gap: 8px;
   margin-top: 28px;
 }
 
 .youat-detail-tab {
   min-height: 44px;
-  padding: 7px 10px;
+  padding: 8px 12px;
   border: none;
   border-radius: 10px;
-  background: var(--page-bg);
-  color: var(--text);
+  background: #f0f0f0;
+  color: var(--card-ink);
   font-family: var(--font-body);
   font-size: var(--type-base);
   font-weight: var(--weight-body);
@@ -315,7 +314,7 @@
 }
 
 .youat-detail-tab:hover {
-  background: var(--surface-hover);
+  background: #dedede;
 }
 
 .youat-detail-tab.is-active {
@@ -405,19 +404,23 @@
   overflow: hidden;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
+  background: var(--card-ink);
+  padding-top: 72px;
 }
 
 .youat-detail-stage-front {
   justify-content: space-between;
-  background: var(--page-bg);
-  color: var(--text);
+  background: var(--card-paper);
+  color: var(--card-ink);
+  transition: background-color 0.2s ease;
 }
 
 .youat-detail-stage-back {
   justify-content: flex-end;
-  background: var(--page-bg);
+  background: var(--card-ink);
   color: var(--text);
   transform: rotateY(180deg);
+  padding-top: 72px;
 }
 
 .youat-detail-stage-toggle {
@@ -431,7 +434,7 @@
   height: 48px;
   border: 1.5px solid var(--border);
   border-radius: 50%;
-  color: var(--muted);
+  color: #616161;
   transition:
     color 0.2s ease,
     background 0.2s ease,
@@ -449,10 +452,19 @@
   content: "×";
 }
 
-.youat-detail-stage:hover .youat-detail-stage-toggle {
-  background: var(--accent);
-  color: var(--on-accent);
-  border-color: var(--accent);
+@media (hover: hover) and (pointer: fine) {
+  .youat-detail-stage:not(.is-flipped):hover .youat-detail-stage-front {
+    background: #b1b1b1;
+  }
+
+  .youat-detail-stage:not(.is-flipped):hover .youat-detail-stage-front .youat-detail-stage-toggle {
+    background: var(--card-paper);
+    border-color: var(--card-paper);
+  }
+
+  .youat-detail-stage:not(.is-flipped):hover .youat-detail-stage-front .youat-detail-stage-toggle::after {
+    content: "×";
+  }
 }
 
 .youat-detail-stage-back .youat-detail-stage-toggle {
@@ -520,7 +532,7 @@
   display: grid;
   grid-template-columns: repeat(4, 180px);
   justify-content: center;
-  gap: 16px;
+  gap: clamp(16px, 3.5vw, 44px);
 }
 
 .youat-detail-quality {
@@ -546,7 +558,7 @@
   max-width: none;
   max-height: none;
   object-fit: contain;
-  transform: scale(1.12);
+
 }
 
 .youat-detail-quality h3 {
@@ -593,8 +605,8 @@
 
 .youat-detail-quiz-layout {
   display: grid;
-  grid-template-columns: 287px minmax(0, 533px);
-  gap: 40px;
+  grid-template-columns: minmax(0, 287px) minmax(0, 1fr);
+  gap: clamp(24px, 4.7vw, 60px);
   align-items: center;
   margin-top: 56px;
 }
@@ -624,11 +636,11 @@
 }
 
 .youat-detail-topic:hover {
-  color: var(--accent);
+  color: var(--text);
 }
 
 .youat-detail-topic.is-active {
-  color: var(--accent);
+  color: var(--text);
 }
 
 .youat-detail-topic > span:last-child {
@@ -654,8 +666,8 @@
   padding: 0;
   border: none;
   border-radius: 50%;
-  background: var(--page-bg);
-  color: var(--text);
+  background: var(--card-paper);
+  color: var(--muted-on-light);
   cursor: pointer;
   transition:
     color 0.2s ease,
@@ -663,9 +675,9 @@
 }
 
 .youat-detail-quiz-arrow:hover {
-  color: var(--on-accent);
+  color: var(--card-ink);
   transform: scale(1.06);
-  background: var(--accent);
+  background: #ededed;
 }
 
 .youat-detail-quiz-stack {
@@ -682,7 +694,7 @@
   top: 0;
   height: 42px;
   border-radius: 20px;
-  background: var(--border);
+  background: #e6e6e6;
 }
 
 .youat-detail-question-card {
@@ -693,8 +705,8 @@
   padding: 0;
   border: none;
   border-radius: 20px;
-  background: var(--page-bg);
-  color: var(--text);
+  background: var(--card-paper);
+  color: var(--card-ink);
   text-align: left;
   cursor: pointer;
   overflow: hidden;
@@ -706,11 +718,11 @@
   display: flex;
   flex-direction: column;
   padding: 20px;
-  background: var(--page-bg);
+  background: var(--card-paper);
   transition:
     opacity 0.18s ease,
     transform 0.18s ease;
-  color: var(--text);
+  color: var(--card-ink);
 }
 
 .youat-detail-question-front {
@@ -736,7 +748,7 @@
 }
 
 .youat-detail-question-category {
-  color: var(--accent);
+  color: #9dd027;
   font-family: var(--font-body);
   font-size: var(--type-base);
   font-weight: var(--weight-body);
@@ -753,7 +765,7 @@
 
 .youat-detail-question-hint {
   margin-bottom: auto;
-  color: var(--muted);
+  color: var(--muted-on-light);
   font-family: var(--font-body);
   font-size: var(--type-description);
   font-weight: var(--weight-body);
@@ -762,7 +774,7 @@
 
 .youat-detail-question-position {
   margin-top: auto;
-  color: var(--muted);
+  color: var(--muted-on-light);
   font-family: var(--font-body);
   font-size: var(--type-description);
   font-weight: var(--weight-body);
@@ -791,7 +803,7 @@
   font-size: var(--type-base);
   font-weight: var(--weight-body);
   line-height: var(--line-base);
-  color: var(--muted);
+  color: var(--muted-on-light);
 }
 
 .youat-detail-quiz-dots {
@@ -808,12 +820,12 @@
   padding: 0;
   border: none;
   border-radius: 12px;
-  background: var(--border);
+  background: #acacac;
   cursor: pointer;
 }
 
 .youat-detail-quiz-dot.is-active {
-  background: var(--accent);
+  background: var(--text);
 }
 
 .youat-detail-experience-accordions {
@@ -938,11 +950,18 @@
 
 @media (max-width: 520px) {
   .youat-detail-heading {
-    gap: 12px;
+    display: block;
+  }
+
+  .youat-detail-heading > :is(.youat-detail-heart-form, .youat-detail-heart) {
+    position: absolute;
+    top: 0;
+    right: 0;
   }
 
   .youat-detail-heading h1 {
-    font-size: var(--type-h1);
+    max-width: 100%;
+    font-size: clamp(20px, 6vw, 29px);
   }
 
   .youat-detail-heart,
@@ -959,11 +978,24 @@
   }
 
   .youat-detail-tabs {
-    justify-content: flex-start;
+    max-width: 385px;
+    margin-inline: auto;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .youat-detail-insights-title {
+    font: var(--weight-display) clamp(21px, 5.6vw, 27px)/1.15 var(--font-display);
+  }
+
+  .youat-detail-insights-title span {
+    display: block;
+    text-transform: lowercase;
   }
 
   .youat-detail-tab {
-    font-size: var(--type-base);
+    padding-inline: clamp(5px, 1.5vw, 8px);
+    font-size: clamp(12px, 3.85vw, 16px);
   }
 
   .youat-detail-qualities {
@@ -982,20 +1014,14 @@
   .youat-detail-quiz-arrow {
     width: 32px;
     height: 32px;
-    background: var(--page-bg);
-    color: var(--text);
   }
 
   .youat-detail-question-card {
     height: 350px;
-    background: var(--page-bg);
-    color: var(--text);
   }
 
   .youat-detail-question-face {
     padding: 16px;
-    background: var(--page-bg);
-    color: var(--text);
   }
 
   .youat-detail-question-back-copy strong,
@@ -1031,9 +1057,3 @@
   }
 }
 
-.youat-detail-btn--dark:hover {
-  background: var(--accent-hover);
-}
-.youat-detail-btn--lime:hover {
-  background: var(--surface-hover);
-}
